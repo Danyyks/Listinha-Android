@@ -179,7 +179,7 @@ Regras de segurança, fluxos contra o Firebase Emulator Suite (projeto falso, se
 
 ## Autor
 
-Feito por **Dany Jonathan Bueno**, estudante de Análise e Desenvolvimento de Sistemas e desenvolvedor em formação.
+Feito por **Dany Jonathan Bueno**, estudante de Tecnologia da Informação e desenvolvedor de apps Android, sites e automações com IA.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/danyyjonathan)
 [![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/danyyjonathan)
