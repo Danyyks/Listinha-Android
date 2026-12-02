@@ -17,7 +17,7 @@ fundo chapado com nome de comida. Peças em `ui/components/BrandKit.kt`.
 ## Ícone do app: "A mordida"
 
 A notinha picotada com uma mordida no canto: a lista deu tanta vontade que
-alguém mordeu. Fundo açaí chapado.
+alguém mordeu. Fundo ameixa chapado, notinha em papel de pão e migalhas de gema.
 
 **Arquivos-fonte** (nesta pasta `brand/`): `app_icon.svg` (fonte da verdade,
 tela de 108 dp) e `app_icon.png` (1024 px). A loja usa `store/icon-512.png`,
@@ -27,30 +27,54 @@ enquadrado na área visível de 72 dp. Os arquivos `logo.*` são de um logo anti
 | Recurso Android | O que é |
 |-----------------|---------|
 | `res/drawable/ic_launcher_foreground.xml` | A notinha: frente do ícone e da **splash** |
-| `res/drawable/ic_launcher_background.xml` | Fundo do ícone: açaí `#2B0B3A` |
+| `res/drawable/ic_launcher_background.xml` | Fundo do ícone: ameixa `#4A2C6E` |
 | `res/drawable/ic_launcher_monochrome.xml` | Ícone temático do Android 13+ (linhas são furos) |
 | `res/mipmap-anydpi-v26/ic_launcher*.xml` | Junta as camadas no **ícone adaptativo** |
 
 > Mantenha o desenho dentro do círculo seguro de 66 dp.
 
+### Abertura animada: "Escreve e morde"
+
+Ao abrir o app, a notinha aparece em branco, as três linhas são escritas uma a
+uma e vem o "nhac": o pedaço do canto se solta e cai, a notinha balança e as
+migalhas de gema pulam. O último quadro é exatamente o ícone. Em seguida o ícone
+cresce e some enquanto a Lista se abre num círculo a partir do centro. Total de
+cerca de 1,1 s. Prévia aprovada pelo Dany em 02/12/2026.
+
+| Onde | O que faz |
+|------|-----------|
+| `res/drawable/avd_abertura.xml` | O ícone animado (0,78 s). A notinha tem duas peças: o corpo, que já é o contorno mordido do ícone, e o pedaço do canto, que some. Para mudar o desenho do ícone, mude aqui também |
+| `res/values-v31/themes.xml` | Liga o ícone animado na abertura do Android 12+ |
+| `res/values/themes.xml` | Android 8 a 11: ícone parado |
+| `MainActivity.animarSaidaDaAbertura` | A saída: espera o ícone terminar, o ícone cresce e some, e a Lista abre em círculo |
+
+Com as animações desligadas no celular (acessibilidade), a abertura sai direto, sem movimento.
+
 ---
 
 ## Sabores
 
-Definidos em `app/src/main/java/com/listinha/app/ui/theme/Color.kt`. Cada área
-usa um par de fundo e título, com versão escura. Troque de sabor com `AreaTheme`.
+Definidos em `app/src/main/java/com/listinha/app/ui/theme/Color.kt`. Desde a
+paleta 3.0 (dezembro de 2026) são **pastel retrô**, com cara de embalagem antiga:
+cada área tem uma **dupla de contraste**, um fundo pastel chapado e uma tinta
+funda no título. No tema escuro a dupla se inverte: o fundo fica profundo e o
+pastel vira o título. Troque de sabor com `AreaTheme`.
 
-| Sabor | Área | Fundo | Título |
-|-------|------|-------|--------|
-| Manteiga | Lista | `#FFDE85` | `#3A1670` |
-| Pistache | Modo compra | `#DDEBA8` | `#1F3D14` |
-| Morango | Receitas | `#FFD0D8` | `#C81E12` |
-| Mirtilo | Nova receita | `#CFDBFF` | `#16246E` |
-| Açaí | Boas-vindas e Perfil | `#2B0B3A` | `#FFC4E4` |
-| Noite | Modo cozinhar (sempre escuro) | `#17121E` | `#FFC49B` |
+| Dupla | Área | Claro: fundo · título | Escuro: fundo · título |
+|-------|------|-----------------------|------------------------|
+| Gema e ameixa | Lista | `#F6E2A6` · `#4A2C6E` | `#251A36` · `#F6E2A6` |
+| Pistache e abóbora | Modo compra | `#D9E6B8` · `#8F3A12` | `#2B1B0E` · `#D9E6B8` |
+| Anil e tomate | Receitas | `#CADCEC` · `#B0302A` | `#321518` · `#CADCEC` |
+| Pêssego e marinho | Nova receita | `#F6D5BC` · `#1F3A5F` | `#142238` · `#F6D5BC` |
+| Goiaba e petróleo | Boas-vindas e Perfil | `#F4CBC6` · `#1D4B4F` | `#123033` · `#F4CBC6` |
+| Cacau e damasco | Modo cozinhar (sempre escuro) | `#231B1A` · `#F2B98A` | igual |
 
-Papel da notinha: `#FFFDF6` no claro e `#2A2430` no escuro. Uva `#3A1670` é a
-tinta da marca.
+Papel de pão (a notinha): `#FBF3E0` no claro e `#2C2530` no escuro. Ameixa
+`#4A2C6E` é a tinta da marca; no escuro ela vira gema. O contraste de todas as
+duplas é conferido por `tests/android/contraste.py`.
+
+A paleta anterior (2.0: manteiga, pistache, morango, mirtilo, açaí e noite)
+ficou no histórico do Git.
 
 ---
 

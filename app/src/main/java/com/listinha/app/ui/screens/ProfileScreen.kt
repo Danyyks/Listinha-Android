@@ -60,8 +60,8 @@ import com.listinha.app.ui.components.BrandTitle
 import com.listinha.app.ui.components.OutlinePill
 import com.listinha.app.ui.components.SectionLabel
 import com.listinha.app.ui.components.capFontScale
-import com.listinha.app.ui.theme.Acai
-import com.listinha.app.ui.theme.AcaiRose
+import com.listinha.app.ui.theme.Ameixa
+import com.listinha.app.ui.theme.Gema
 import com.listinha.app.ui.theme.Area
 import com.listinha.app.ui.theme.AreaTheme
 import com.listinha.app.ui.theme.FredokaFamily
@@ -73,7 +73,7 @@ import java.util.Calendar
 // ============================================================
 //  ProfileScreen.kt  —  a tela de Perfil (redesenhada)
 // ------------------------------------------------------------
-//  Sabor açaí em qualquer tema, foto de toranjas no topo e o avatar
+//  Sabor goiaba (petróleo no escuro), foto de toranjas no topo e o avatar
 //  atravessando a borda dela. Saudação por horário, estatísticas,
 //  aparência e as opções de avaliar, compartilhar, limpar e sair.
 // ============================================================
@@ -102,7 +102,7 @@ fun ProfileScreen(
         runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull().orEmpty()
     }
 
-    AreaTheme(Area.ACAI) {
+    AreaTheme(Area.PERFIL) {
         val flavor = LocalFlavor.current
         val paper = LocalPaper.current
         val rolagem = rememberScrollState()
@@ -151,7 +151,7 @@ fun ProfileScreen(
                         )
                     } else {
                         Box(
-                            modifier = Modifier.fillMaxSize().clip(CircleShape).background(AcaiRose),
+                            modifier = Modifier.fillMaxSize().clip(CircleShape).background(Gema),
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(
@@ -159,7 +159,7 @@ fun ProfileScreen(
                                 fontFamily = FredokaFamily,
                                 fontSize = 42.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = Acai,
+                                color = Ameixa,
                             )
                         }
                     }

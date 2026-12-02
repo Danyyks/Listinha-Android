@@ -10,7 +10,7 @@ App Android de lista de compras e receitas. Organiza os itens por categoria, aco
 
 <br />
 
-[![Disponível no Google Play](https://img.shields.io/badge/Google_Play-Baixar_agora-2B0B3A?style=for-the-badge&logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=com.danyks.listinha)
+[![Disponível no Google Play](https://img.shields.io/badge/Google_Play-Baixar_agora-4A2C6E?style=for-the-badge&logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=com.danyks.listinha)
 
 <sub>Já está na Google Play, para Android no Brasil.</sub>
 
@@ -18,10 +18,10 @@ App Android de lista de compras e receitas. Organiza os itens por categoria, aco
 
 ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
 ![Jetpack Compose](https://img.shields.io/badge/Jetpack_Compose-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white)
-![Material 3](https://img.shields.io/badge/Material_3-2B0B3A?style=flat-square&logo=materialdesign&logoColor=white)
+![Material 3](https://img.shields.io/badge/Material_3-4A2C6E?style=flat-square&logo=materialdesign&logoColor=white)
 ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black)
 ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white)
-![Versão](https://img.shields.io/badge/versão-2.0-2B0B3A?style=flat-square)
+![Versão](https://img.shields.io/badge/versão-3.0-4A2C6E?style=flat-square)
 
 </div>
 
@@ -63,7 +63,7 @@ Grátis, sem anúncios, com login pelo Google e sincronização na nuvem.
 
 ## Identidade visual
 
-**"Deu vontade? Virou *lista.*"** A lista de compras é uma notinha de papel picotada, com o total como cupom e o item riscado de caneta. Cada área tem um sabor chapado: manteiga na lista, pistache no mercado, morango nas receitas, mirtilo na receita nova, açaí no perfil e noite no modo cozinhar. Tudo em tema claro e escuro. O guia completo está em [`brand/README.md`](brand/README.md).
+**"Deu vontade? Virou *lista.*"** A lista de compras é uma notinha de papel picotada, com o total como cupom e o item riscado de caneta. Cada área tem uma dupla de cores pastel com cara de embalagem antiga: gema e ameixa na lista, pistache e abóbora no mercado, anil e tomate nas receitas, pêssego e marinho na receita nova, goiaba e petróleo no perfil e cacau e damasco no modo cozinhar. Tudo em tema claro e escuro. O guia completo está em [`brand/README.md`](brand/README.md).
 
 <br />
 

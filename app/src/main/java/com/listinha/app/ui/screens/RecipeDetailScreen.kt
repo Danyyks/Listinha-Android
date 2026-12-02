@@ -77,7 +77,7 @@ import com.listinha.app.ui.components.PaperTicket
 import com.listinha.app.ui.components.RecipeImage
 import com.listinha.app.ui.theme.Area
 import com.listinha.app.ui.theme.AreaTheme
-import com.listinha.app.ui.theme.Creme
+import com.listinha.app.ui.theme.PapelDePao
 import com.listinha.app.ui.theme.FredokaFamily
 import com.listinha.app.ui.theme.FrauncesFamily
 import com.listinha.app.ui.theme.LightPaper
@@ -89,7 +89,7 @@ import com.listinha.app.util.scaleQuantity
 // ============================================================
 //  RecipeDetailScreen.kt  ===  o detalhe de uma receita
 // ------------------------------------------------------------
-//  Foto grande no topo, conteúdo no fundo morango e os ingredientes
+//  Foto grande no topo, conteúdo no fundo anil e os ingredientes
 //  numa notinha picotada. Aqui moram:
 //   • as PORÇÕES ajustáveis (as quantidades se recalculam);
 //   • o "JÁ TENHO": tocar num ingrediente risca ele, e só o que
@@ -380,7 +380,7 @@ private fun CircleIconButton(icon: Int, description: String, flat: Boolean, onCl
         onClick = onClick,
         modifier = Modifier.size(48.dp),
         shape = CircleShape,
-        color = if (flat) Color.Transparent else Creme,
+        color = if (flat) Color.Transparent else PapelDePao,
         contentColor = if (flat) flavor.title else LightPaper.ink,
         shadowElevation = if (flat) 0.dp else 6.dp,
     ) {

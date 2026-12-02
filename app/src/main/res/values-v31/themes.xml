@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  themes.xml (Android 12+)  —  a abertura ANIMADA.
+  ============================================================
+  A partir do Android 12 a tela de abertura do sistema toca um ícone
+  animado: aqui é o "Escreve e morde" (drawable/avd_abertura.xml), que
+  termina exatamente no ícone. Do Android 8 ao 11 vale o tema de
+  values/themes.xml, com o ícone parado. Nos dois casos a saída (o
+  círculo que abre para a Lista) é feita no MainActivity.
+-->
+<resources>
+    <style name="Theme.Listinha.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/brand_ameixa</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/avd_abertura</item>
+        <!-- Duração do ícone animado (o Android 12 pede; do 13 em diante ele lê do próprio vetor) -->
+        <item name="windowSplashScreenAnimationDuration">780</item>
+        <item name="postSplashScreenTheme">@style/Theme.Listinha</item>
+    </style>
+</resources>

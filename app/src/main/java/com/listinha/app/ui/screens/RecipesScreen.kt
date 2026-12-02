@@ -153,7 +153,7 @@ fun RecipesTab(
         }
     }
 
-    // A grade e o detalhe são morango; criar e editar receita é mirtilo.
+    // A grade e o detalhe são anil; criar e editar receita é pêssego.
     AreaTheme(if (route is RecipesRoute.Form) Area.NOVA_RECEITA else Area.RECEITAS) {
     when (val r = route) {
         RecipesRoute.Grid -> RecipesGridScreen(

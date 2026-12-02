@@ -4,16 +4,24 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
 // ============================================================
-//  Color.kt  —  os SABORES do Listinha (Estilo Dany)
+//  Color.kt  —  os SABORES do Listinha (Estilo Dany, paleta 3.0)
 // ------------------------------------------------------------
-//  Cada área do app tem um par chapado de fundo + título, com
-//  nome de comida: manteiga, pistache, morango, mirtilo, açaí e
-//  noite. Por cima dos sabores fica o "papel" da notinha, que é
-//  o mesmo em todas as áreas. Tudo tem versão clara e escura.
+//  Paleta pastel retrô, com cara de embalagem antiga. Cada área
+//  do app tem uma DUPLA de contraste: um fundo pastel chapado e
+//  uma tinta funda para o título, com nome de comida:
+//    Lista         gema e ameixa      (amarelo com roxo)
+//    Mercado       pistache e abóbora (verde com laranja queimado)
+//    Receitas      anil e tomate      (azul com vermelho)
+//    Nova receita  pêssego e marinho
+//    Perfil        goiaba e petróleo  (também na tela de entrada)
+//    Cozinhar      cacau e damasco    (sempre escuro)
+//  No tema escuro a dupla se inverte: o fundo fica profundo e o
+//  pastel vira o título. Por cima dos sabores fica o "papel de
+//  pão" da notinha, o mesmo em todas as áreas.
 // ============================================================
 
 /** As áreas do app; cada uma usa um sabor. */
-enum class Area { LISTA, MERCADO, RECEITAS, NOVA_RECEITA, ACAI, COZINHAR }
+enum class Area { LISTA, MERCADO, RECEITAS, NOVA_RECEITA, PERFIL, COZINHAR }
 
 /**
  * Um sabor: as cores de uma área.
@@ -53,45 +61,48 @@ data class Paper(
     val bad: Color,
 )
 
-// Cores fixas da marca, iguais em qualquer tema (ícone, boas-vindas).
-val Acai = Color(0xFF2B0B3A)
-val AcaiRose = Color(0xFFFFC4E4)
-val AcaiMuted = Color(0xFFD9B8CF)
-val Uva = Color(0xFF3A1670)
-val Creme = Color(0xFFFFFDF6)
-val TostText = Color(0xFFFFF6E5)
-val TostBg = Color(0xFF17121E)
+// Cores fixas da marca, iguais em qualquer tema (ícone, tela de entrada, avisos).
+val Ameixa = Color(0xFF4A2C6E)        // a tinta da marca: ícone, números e destaques
+val AmeixaFunda = Color(0xFF2A1A40)   // título da entrada, sobre o céu da foto
+val Gema = Color(0xFFF6E2A6)          // o amarelo da marca (avatar, migalhas do ícone)
+val Goiaba = Color(0xFFF4CBC6)        // fundo da entrada e do perfil
+val Petroleo = Color(0xFF1D4B4F)      // a marca "Listinha" sobre a goiaba
+val GoiabaApoio = Color(0xFF6B3F3F)   // texto de apoio sobre a goiaba
+val PapelDePao = Color(0xFFFBF3E0)    // o papel da notinha no tema claro
+val TostText = Color(0xFFF1E6D6)      // texto dos avisos (snackbar)
+val TostBg = Color(0xFF231B1A)        // fundo dos avisos: cacau
 
 private fun c(hex: Long) = Color(hex or 0xFF000000)
 
 val LightPaper = Paper(
-    paper = c(0xFFFDF6), ink = c(0x2B2233), muted = c(0x6B6178), line = c(0xE3D9C6), field = c(0xF3EDE1),
-    shadow = Color(0x29462A0A), brand = c(0x3A1670), danger = c(0xB3261E), onDanger = c(0xFFFDF6),
-    ok = c(0x2E6B2A), bad = c(0xB3261E),
+    paper = c(0xFBF3E0), ink = c(0x2E2430), muted = c(0x6C6070), line = c(0xE4D5B8), field = c(0xF1E6CC),
+    shadow = Color(0x294A2C1E), brand = c(0x4A2C6E), danger = c(0xA8322A), onDanger = c(0xFBF3E0),
+    ok = c(0x3C6A2E), bad = c(0xA8322A),
 )
 
 val DarkPaper = Paper(
-    paper = c(0x2A2430), ink = c(0xF3ECE2), muted = c(0xBDB2C6), line = c(0x463C50), field = c(0x352D3C),
-    shadow = Color(0x73000000), brand = c(0xFFC4E4), danger = c(0xF2B8B5), onDanger = c(0x2A0A08),
-    ok = c(0xA8E0A0), bad = c(0xFFB4A8),
+    paper = c(0x2C2530), ink = c(0xF2E9DA), muted = c(0xBFB3C2), line = c(0x4A3F4F), field = c(0x382F3D),
+    shadow = Color(0x73000000), brand = c(0xF6E2A6), danger = c(0xF0B3AA), onDanger = c(0x2A0D0A),
+    ok = c(0xB5DCA2), bad = c(0xF5B0A6),
 )
 
+// Ordem de cada sabor: fundo, título, título no papel, apoio, texto, sobre o botão, suave.
 private val LightFlavors = mapOf(
-    Area.LISTA to Flavor(c(0xFFDE85), c(0x3A1670), c(0x3A1670), c(0x5B4A1E), c(0x2A1050), c(0xFFFDF6), c(0xFFEDB8)),
-    Area.MERCADO to Flavor(c(0xDDEBA8), c(0x1F3D14), c(0x1F3D14), c(0x3F5530), c(0x1F3D14), c(0xFFFDF6), c(0xEEF5D3)),
-    Area.RECEITAS to Flavor(c(0xFFD0D8), c(0xC81E12), c(0xC81E12), c(0x7A2A30), c(0x4A0D0A), c(0xFFFDF6), c(0xFFE6EA)),
-    Area.NOVA_RECEITA to Flavor(c(0xCFDBFF), c(0x16246E), c(0x16246E), c(0x3A4580), c(0x16246E), c(0xFFFDF6), c(0xE6ECFF)),
-    Area.ACAI to Flavor(c(0x2B0B3A), c(0xFFC4E4), c(0x3A1670), c(0xD9B8CF), c(0xFFE3F1), c(0x2B0B3A), c(0x43205A)),
-    Area.COZINHAR to Flavor(c(0x17121E), c(0xFFC49B), c(0xFFC49B), c(0xC9BFD2), c(0xF3ECE2), c(0x17121E), c(0x3A3142)),
+    Area.LISTA to Flavor(c(0xF6E2A6), c(0x4A2C6E), c(0x4A2C6E), c(0x5C4A2A), c(0x33204F), c(0xFBF3E0), c(0xFAEDC4)),
+    Area.MERCADO to Flavor(c(0xD9E6B8), c(0x8F3A12), c(0x8F3A12), c(0x4A5A33), c(0x3B2A14), c(0xFBF3E0), c(0xEAF1D5)),
+    Area.RECEITAS to Flavor(c(0xCADCEC), c(0xB0302A), c(0xB0302A), c(0x3E5670), c(0x1E2F45), c(0xFBF3E0), c(0xE2ECF5)),
+    Area.NOVA_RECEITA to Flavor(c(0xF6D5BC), c(0x1F3A5F), c(0x1F3A5F), c(0x6A4A35), c(0x1F3A5F), c(0xFBF3E0), c(0xFBE6D6)),
+    Area.PERFIL to Flavor(c(0xF4CBC6), c(0x1D4B4F), c(0x1D4B4F), c(0x6B3F3F), c(0x2A3B3C), c(0xFBF3E0), c(0xF9E0DC)),
+    Area.COZINHAR to Flavor(c(0x231B1A), c(0xF2B98A), c(0xF2B98A), c(0xCDBFAE), c(0xF1E6D6), c(0x231B1A), c(0x3C302C)),
 )
 
 private val DarkFlavors = mapOf(
-    Area.LISTA to Flavor(c(0x2A2110), c(0xFFDE85), c(0xFFDE85), c(0xD9CBA6), c(0xFFF1C7), c(0x2A2110), c(0x3D3118)),
-    Area.MERCADO to Flavor(c(0x162110), c(0xDDEBA8), c(0xDDEBA8), c(0xB9C7A0), c(0xEEF5D3), c(0x162110), c(0x24331B)),
-    Area.RECEITAS to Flavor(c(0x2E0F15), c(0xFFB8C4), c(0xFFB8C4), c(0xE3B9C0), c(0xFFE1E6), c(0x2E0F15), c(0x4A1A23)),
-    Area.NOVA_RECEITA to Flavor(c(0x0F1534), c(0xCFDBFF), c(0xCFDBFF), c(0xAEB9DD), c(0xE6ECFF), c(0x0F1534), c(0x1C2550)),
-    Area.ACAI to Flavor(c(0x170A1F), c(0xFFC4E4), c(0xFFC4E4), c(0xD9B8CF), c(0xFFE3F1), c(0x170A1F), c(0x3A1A4A)),
-    Area.COZINHAR to Flavor(c(0x17121E), c(0xFFC49B), c(0xFFC49B), c(0xC9BFD2), c(0xF3ECE2), c(0x17121E), c(0x3A3142)),
+    Area.LISTA to Flavor(c(0x251A36), c(0xF6E2A6), c(0xF6E2A6), c(0xCDBFDD), c(0xFBF0D2), c(0x251A36), c(0x382A4F)),
+    Area.MERCADO to Flavor(c(0x2B1B0E), c(0xD9E6B8), c(0xD9E6B8), c(0xD2C2A8), c(0xEEF3DD), c(0x2B1B0E), c(0x42301E)),
+    Area.RECEITAS to Flavor(c(0x321518), c(0xCADCEC), c(0xCADCEC), c(0xE0BDBA), c(0xF6E6E4), c(0x321518), c(0x4A2327)),
+    Area.NOVA_RECEITA to Flavor(c(0x142238), c(0xF6D5BC), c(0xF6D5BC), c(0xB4C1D4), c(0xF3E9DF), c(0x142238), c(0x213453)),
+    Area.PERFIL to Flavor(c(0x123033), c(0xF4CBC6), c(0xF4CBC6), c(0xB5CFCC), c(0xEEE6DF), c(0x123033), c(0x1E4549)),
+    Area.COZINHAR to Flavor(c(0x231B1A), c(0xF2B98A), c(0xF2B98A), c(0xCDBFAE), c(0xF1E6D6), c(0x231B1A), c(0x3C302C)),
 )
 
 /** Devolve o sabor de uma área no tema pedido. */

@@ -46,7 +46,7 @@ import com.listinha.app.ui.theme.LocalFlavor
 // ============================================================
 //  ListScreen.kt  —  a tela principal: a lista de compras
 // ------------------------------------------------------------
-//  A lista é uma notinha de papel picotada sobre o fundo manteiga.
+//  A lista é uma notinha de papel picotada sobre o fundo gema.
 //  No modo compra, a tela muda para o pistache e mostra o próximo
 //  item em destaque. Quem guarda o modo compra é a HomeScreen,
 //  porque a barra de abas também muda de cor com ele.

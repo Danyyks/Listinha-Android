@@ -187,7 +187,7 @@ private fun Vitrine(tela: String, foto: String, fotosReais: Map<String, String>)
             }
             val area = when (tela) {
                 "receitas", "semreceitas" -> Area.RECEITAS
-                "perfil" -> Area.ACAI
+                "perfil" -> Area.PERFIL
                 else -> if (compra && itens.isNotEmpty()) Area.MERCADO else Area.LISTA
             }
             val aba = when (tela) {

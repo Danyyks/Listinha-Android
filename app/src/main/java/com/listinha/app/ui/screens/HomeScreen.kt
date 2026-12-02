@@ -179,7 +179,7 @@ fun HomeScreen(
                 tab == 0 && shoppingMode && listViewModel.items.isNotEmpty() -> Area.MERCADO
                 tab == 0 -> Area.LISTA
                 tab == 1 -> Area.RECEITAS
-                else -> Area.ACAI
+                else -> Area.PERFIL
             }
             AreaTheme(area) { TabBar(tab) { tab = it } }
         }

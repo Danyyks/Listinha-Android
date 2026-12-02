@@ -196,7 +196,7 @@ class TicketShape(
 val TicketToothSpace = 8.dp
 
 /**
- * A notinha: papel creme com picote embaixo e sombra suave.
+ * A notinha: papel de pão com picote embaixo e sombra suave.
  * O conteúdo recebe a margem interna, já descontando o picote.
  */
 @Composable

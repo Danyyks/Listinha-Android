@@ -36,7 +36,7 @@ val LocalFlavor = compositionLocalOf { flavorOf(Area.LISTA, false) }
 // Traduz sabor + papel para os papéis que o Material 3 espera.
 private fun schemeFor(flavor: Flavor, paper: Paper, dark: Boolean): ColorScheme {
     // O destaque sobre o papel precisa de um texto que contraste com ele:
-    // no açaí claro o destaque é uva (escuro), então o texto vira papel.
+    // se o destaque sobre o papel for outro tom, o texto vira papel.
     val onAccent = if (flavor.titleOnPaper == flavor.title) flavor.on else paper.paper
     return (if (dark) darkColorScheme() else lightColorScheme()).copy(
         primary = flavor.titleOnPaper,
@@ -70,7 +70,7 @@ private fun schemeFor(flavor: Flavor, paper: Paper, dark: Boolean): ColorScheme 
     )
 }
 
-/** Tema raiz do app: define claro ou escuro e começa no sabor manteiga. */
+/** Tema raiz do app: define claro ou escuro e começa no sabor gema. */
 @Composable
 fun ListinhaTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
@@ -102,7 +102,7 @@ fun AreaTheme(
     val scheme = remember(flavor, paper, dark) { schemeFor(flavor, paper, dark) }
 
     // A hora e a bateria acompanham o fundo da área, não o tema do aparelho:
-    // no Perfil açaí, por exemplo, precisam ficar claras mesmo no tema claro.
+    // sobre uma foto escura, por exemplo, precisam ficar claras mesmo no tema claro.
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {

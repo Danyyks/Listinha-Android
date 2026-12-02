@@ -49,16 +49,17 @@ import com.listinha.app.R
 import com.listinha.app.ui.components.BrandTitle
 import com.listinha.app.ui.components.PaperTicket
 import com.listinha.app.ui.components.capFontScale
-import com.listinha.app.ui.theme.Acai
-import com.listinha.app.ui.theme.AcaiMuted
-import com.listinha.app.ui.theme.AcaiRose
+import com.listinha.app.ui.theme.AmeixaFunda
+import com.listinha.app.ui.theme.Goiaba
+import com.listinha.app.ui.theme.GoiabaApoio
+import com.listinha.app.ui.theme.Petroleo
 import com.listinha.app.ui.theme.Area
 import com.listinha.app.ui.theme.AreaTheme
-import com.listinha.app.ui.theme.Creme
+import com.listinha.app.ui.theme.PapelDePao
 import com.listinha.app.ui.theme.FredokaFamily
 import com.listinha.app.ui.theme.LocalPaper
 import com.listinha.app.ui.theme.LightPaper
-import com.listinha.app.ui.theme.Uva
+import com.listinha.app.ui.theme.Ameixa
 import androidx.compose.runtime.CompositionLocalProvider
 
 // ============================================================
@@ -76,15 +77,15 @@ fun LoginScreen(
     onSignIn: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    AreaTheme(Area.ACAI, lightStatusIcons = false) {
-        // A notinha é sempre creme aqui, mesmo com o aparelho no tema escuro.
+    AreaTheme(Area.PERFIL, lightStatusIcons = false) {
+        // A notinha é sempre papel de pão aqui, mesmo com o aparelho no tema escuro.
         CompositionLocalProvider(LocalPaper provides LightPaper) {
             var alturaPainel by remember { mutableIntStateOf(0) }
             var alturaTela by remember { mutableIntStateOf(0) }
             var fimTitulo by remember { mutableIntStateOf(0) }
             var alturaNota by remember { mutableIntStateOf(0) }
             val density = LocalDensity.current
-            Box(modifier = modifier.fillMaxSize().background(Acai).onSizeChanged { alturaTela = it.height }) {
+            Box(modifier = modifier.fillMaxSize().background(Goiaba).onSizeChanged { alturaTela = it.height }) {
                 Image(
                     painter = painterResource(R.drawable.welcome_burger),
                     contentDescription = null,
@@ -95,7 +96,7 @@ fun LoginScreen(
                 BrandTitle(
                     "Deu vontade?\nVirou *lista.*",
                     fontSize = 52.sp,
-                    color = Acai,
+                    color = AmeixaFunda,
                     textAlign = TextAlign.Center,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -118,7 +119,7 @@ fun LoginScreen(
                         .clearAndSetSemantics { },
                     contentPadding = 14.dp,
                 ) {
-                    BrandTitle("*Smash burger*", fontSize = 21.sp, color = Uva)
+                    BrandTitle("*Smash burger*", fontSize = 21.sp, color = Ameixa)
                     Spacer(Modifier.height(8.dp))
                     TicketLine("Pão brioche", true)
                     TicketLine("Carne moída", true)
@@ -126,14 +127,14 @@ fun LoginScreen(
                     TicketLine("Bacon", false)
                 }
 
-                // O painel açaí fica sobre a foto, com os cantos arredondados.
+                // O painel goiaba fica sobre a foto, com os cantos arredondados.
                 Column(
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
                         .onSizeChanged { alturaPainel = it.height }
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(topStart = 34.dp, topEnd = 34.dp))
-                        .background(Acai)
+                        .background(Goiaba)
                         .navigationBarsPadding()
                         .padding(start = 24.dp, end = 24.dp, top = 26.dp, bottom = 28.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
@@ -147,7 +148,7 @@ fun LoginScreen(
                         lineHeight = capFontScale(76.sp, 1f),
                         fontWeight = FontWeight.Bold,
                         letterSpacing = (-1.5).sp,
-                        color = AcaiRose,
+                        color = Petroleo,
                     )
 
                     // Botão oficial do Google: fundo claro, logo colorido e texto padrão.
@@ -157,16 +158,16 @@ fun LoginScreen(
                         modifier = Modifier.fillMaxWidth().widthIn(max = 480.dp).heightIn(min = 58.dp),
                         shape = RoundedCornerShape(999.dp),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = Creme,
+                            containerColor = PapelDePao,
                             contentColor = LightPaper.ink,
-                            disabledContainerColor = Creme,
+                            disabledContainerColor = PapelDePao,
                             disabledContentColor = LightPaper.ink,
                         ),
                     ) {
                         if (isLoading) {
                             CircularProgressIndicator(
                                 modifier = Modifier.size(24.dp),
-                                color = Uva,
+                                color = Ameixa,
                                 strokeWidth = 2.dp,
                             )
                         } else {
@@ -185,7 +186,7 @@ fun LoginScreen(
                         Icon(
                             painter = painterResource(R.drawable.ic_lock),
                             contentDescription = null,
-                            tint = AcaiMuted,
+                            tint = GoiabaApoio,
                             modifier = Modifier.size(16.dp),
                         )
                         Spacer(Modifier.width(8.dp))
@@ -193,7 +194,7 @@ fun LoginScreen(
                             text = "Entrar é rápido e seguro",
                             fontSize = 14.sp,
                             fontWeight = FontWeight.SemiBold,
-                            color = AcaiMuted,
+                            color = GoiabaApoio,
                         )
                     }
 
@@ -202,7 +203,7 @@ fun LoginScreen(
                             text = errorMessage,
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
-                            color = AcaiRose,
+                            color = Petroleo,
                             textAlign = TextAlign.Center,
                         )
                     }
@@ -223,11 +224,11 @@ private fun TicketLine(label: String, checked: Boolean) {
             modifier = Modifier
                 .size(18.dp)
                 .clip(CircleShape)
-                .background(if (checked) Uva else Color.Transparent),
+                .background(if (checked) Ameixa else Color.Transparent),
             contentAlignment = Alignment.Center,
         ) {
             if (checked) {
-                Icon(painterResource(R.drawable.ic_check), contentDescription = null, tint = Creme, modifier = Modifier.size(12.dp))
+                Icon(painterResource(R.drawable.ic_check), contentDescription = null, tint = PapelDePao, modifier = Modifier.size(12.dp))
             } else {
                 Box(
                     Modifier
@@ -235,7 +236,7 @@ private fun TicketLine(label: String, checked: Boolean) {
                         .clip(CircleShape)
                         .background(LightPaper.muted),
                 ) {
-                    Box(Modifier.align(Alignment.Center).size(14.dp).clip(CircleShape).background(Creme))
+                    Box(Modifier.align(Alignment.Center).size(14.dp).clip(CircleShape).background(PapelDePao))
                 }
             }
         }

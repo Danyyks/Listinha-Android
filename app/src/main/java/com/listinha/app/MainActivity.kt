@@ -1,9 +1,18 @@
 package com.listinha.app
 
+import android.animation.ValueAnimator
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
+import android.os.SystemClock
+import android.provider.Settings
+import android.view.View
+import android.view.ViewAnimationUtils
+import android.view.animation.PathInterpolator
 import android.widget.Toast
+import androidx.core.animation.doOnEnd
+import androidx.core.splashscreen.SplashScreenViewProvider
+import kotlin.math.hypot
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
@@ -42,7 +51,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         // Mostra a tela de abertura (splash) antes de tudo. Precisa vir
         // ANTES do super.onCreate para o Android exibi-la corretamente.
-        installSplashScreen()
+        installSplashScreen().setOnExitAnimationListener(::animarSaidaDaAbertura)
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         // Só na 1ª abertura: ao girar a tela o Android recria a Activity com o
@@ -111,6 +120,52 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    /**
+     * A saída da abertura ("Escreve e morde"): espera o ícone animado terminar
+     * (ele acaba exatamente no ícone do app), e então o ícone cresce e some
+     * enquanto a Lista se abre num círculo a partir do centro. Fora do círculo
+     * aparece o fundo ameixa da janela. Com as animações desligadas no celular
+     * (acessibilidade), a abertura só sai, sem movimento.
+     */
+    private fun animarSaidaDaAbertura(abertura: SplashScreenViewProvider) {
+        if (!ValueAnimator.areAnimatorsEnabled()) {
+            abertura.remove()
+            return
+        }
+        // No Android 12+ o ícone animado pode ainda estar tocando quando o app fica
+        // pronto: esperamos o fim dele. Do 8 ao 11 o ícone é parado e a espera é zero.
+        // A duração informada não conta a escala de animação do sistema (opções do
+        // desenvolvedor): multiplicamos por ela para a saída não cortar a mordida.
+        val escala = Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
+        val fimDoIcone = abertura.iconAnimationStartMillis + (abertura.iconAnimationDurationMillis * escala).toLong()
+        val espera = (fimDoIcone - SystemClock.uptimeMillis()).coerceIn(0L, (1000 * escala).toLong()) + PAUSA_NA_LOGO_MS
+        val conteudo = findViewById<View>(android.R.id.content)
+
+        abertura.view.postDelayed({
+            // O ícone cresce até 1,35 e some (220 ms).
+            abertura.iconView.animate()
+                .scaleX(1.35f).scaleY(1.35f).alpha(0f)
+                .setDuration(220)
+                .setInterpolator(PathInterpolator(0.5f, 0f, 0.75f, 0f))
+                .start()
+
+            // 30 ms depois, a Lista se abre num círculo do centro até as bordas (260 ms).
+            abertura.view.postDelayed({
+                val raio = hypot(conteudo.width.toFloat(), conteudo.height.toFloat()) / 2f
+                val circulo = ViewAnimationUtils.createCircularReveal(
+                    conteudo, conteudo.width / 2, conteudo.height / 2, 0f, raio,
+                ).apply {
+                    duration = 260
+                    interpolator = PathInterpolator(0.6f, 0f, 0.2f, 1f)
+                    doOnEnd { abertura.remove() }
+                }
+                circulo.start()
+                // Sem o fundo da abertura, o círculo mostra a Lista por baixo.
+                abertura.view.setBackgroundColor(Color.TRANSPARENT)
+            }, 30)
+        }, espera)
+    }
+
     // App já aberto e chegou outro compartilhamento.
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
@@ -127,5 +182,10 @@ class MainActivity : ComponentActivity() {
         val subject = intent.getStringExtra(Intent.EXTRA_SUBJECT)?.trim().orEmpty()
         val full = if (subject.isNotEmpty() && !text.contains(subject)) "$subject\n$text" else text
         if (full.isNotBlank()) sharedText = full
+    }
+
+    private companion object {
+        // A logo fica parada um instante, já certinha, antes de a abertura sair.
+        const val PAUSA_NA_LOGO_MS = 40L
     }
 }

@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  avd_abertura.xml  ===  a ANIMAÇÃO da tela de abertura ("Escreve e morde").
+  ============================================================
+  Roda no Android 12+ (ver values-v31/themes.xml); antes disso a abertura
+  mostra o ícone parado. Ritmo "escreve, escreve, escreve, nhac", 0,78 s:
+     0–140 ms  a notinha aparece em branco (sem linhas e sem mordida)
+   100–460 ms  as três linhas são escritas, uma atrás da outra
+   520–690 ms  o "nhac": o pedaço do canto se solta e cai sumindo
+   520–720 ms  a notinha dá um tranco e balança (−6° → −10° → −4° → −6°)
+   550–780 ms  as migalhas de gema pulam (a terceira voa e some)
+  O último quadro é EXATAMENTE o ícone (ic_launcher_foreground.xml): o corpo
+  da notinha já é o contorno mordido, e o pedaço do canto é uma peça à parte
+  que some. A saída (o círculo que abre para a Lista) fica no MainActivity.
+  Prévia aprovada pelo Dany em 02/12/2026.
+-->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="108dp"
+            android:height="108dp"
+            android:viewportWidth="108"
+            android:viewportHeight="108">
+            <!-- Entrada: cresce de 0,9 para 1 -->
+            <group android:name="tudo" android:pivotX="54" android:pivotY="54" android:scaleX="0.9" android:scaleY="0.9">
+                <!-- Mesmo enquadramento do ícone: escala 0,925 e inclinação de −6° -->
+                <group android:pivotX="54" android:pivotY="54" android:scaleX="0.925" android:scaleY="0.925">
+                    <group android:name="nota" android:pivotX="54" android:pivotY="54" android:rotation="-6">
+
+                        <!-- O corpo: o contorno exato do ícone, já mordido -->
+                        <path
+                            android:name="papel"
+                            android:fillColor="#FBF3E0"
+                            android:strokeColor="#FBF3E0"
+                            android:strokeWidth="1.3"
+                            android:strokeLineJoin="round"
+                            android:pathData="M36,25.5H51A7.4,7.4 0 0 0 60.5,34.5A7.4,7.4 0 0 0 67.5,41.5A7.4,7.4 0 0 0 76.5,50V75L72,80.5L67.5,75L63,80.5L58.5,75L54,80.5L49.5,75L45,80.5L40.5,75L36,80.5L31.5,75V30A4.5,4.5 0 0 1 36,25.5Z" />
+
+                        <!-- O pedaço do canto que vai ser mordido (some no "nhac") -->
+                        <group android:name="pedaco" android:pivotX="63.75" android:pivotY="37.75">
+                            <path
+                                android:name="pedacoPapel"
+                                android:fillColor="#FBF3E0"
+                                android:strokeColor="#FBF3E0"
+                                android:strokeWidth="1.3"
+                                android:strokeLineJoin="round"
+                                android:pathData="M51,25.5H72A4.5,4.5 0 0 1 76.5,30V50A7.4,7.4 0 0 1 67.5,41.5A7.4,7.4 0 0 1 60.5,34.5A7.4,7.4 0 0 1 51,25.5Z" />
+                        </group>
+
+                        <!-- As três linhas, escritas como caneta (trimPathEnd de 0 a 1) -->
+                        <path android:name="linha1" android:strokeColor="#4A2C6E" android:strokeAlpha="0" android:strokeWidth="6" android:strokeLineCap="round" android:trimPathEnd="0" android:pathData="M39.5,39H47" />
+                        <path android:name="linha2" android:strokeColor="#4A2C6E" android:strokeAlpha="0" android:strokeWidth="6" android:strokeLineCap="round" android:trimPathEnd="0" android:pathData="M39.5,53.5H62" />
+                        <path android:name="linha3" android:strokeColor="#4A2C6E" android:strokeAlpha="0" android:strokeWidth="6" android:strokeLineCap="round" android:trimPathEnd="0" android:pathData="M39.5,67.5H68" />
+
+                        <!-- As migalhas de gema: as duas do ícone e uma que voa e some -->
+                        <group android:name="migalha1" android:pivotX="70" android:pivotY="31.5" android:scaleX="0" android:scaleY="0">
+                            <path android:fillColor="#F6E2A6" android:pathData="M67.3,31.5a2.7,2.7 0 1 0 5.4,0a2.7,2.7 0 1 0 -5.4,0Z" />
+                        </group>
+                        <group android:name="migalha2" android:pivotX="77.4" android:pivotY="38" android:scaleX="0" android:scaleY="0">
+                            <path android:fillColor="#F6E2A6" android:pathData="M75.5,38a1.9,1.9 0 1 0 3.8,0a1.9,1.9 0 1 0 -3.8,0Z" />
+                        </group>
+                        <group android:name="migalha3" android:pivotX="80" android:pivotY="31" android:scaleX="0" android:scaleY="0">
+                            <path android:name="migalha3Cor" android:fillColor="#F6E2A6" android:pathData="M78.5,31a1.5,1.5 0 1 0 3,0a1.5,1.5 0 1 0 -3,0Z" />
+                        </group>
+                    </group>
+                </group>
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <!-- Entrada: 0–140 ms (só escala: um fade deixava a emenda entre o corpo e o pedaço aparecendo) -->
+    <target android:name="tudo">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="scaleX" android:duration="140" android:valueFrom="0.9" android:valueTo="1" android:valueType="floatType" android:interpolator="@android:interpolator/decelerate_quad" />
+                <objectAnimator android:propertyName="scaleY" android:duration="140" android:valueFrom="0.9" android:valueTo="1" android:valueType="floatType" android:interpolator="@android:interpolator/decelerate_quad" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- O pedaço: no "nhac" (520 ms) se solta e cai sumindo -->
+    <target android:name="pedacoPapel">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="fillAlpha" android:startOffset="562" android:duration="128" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" />
+                <objectAnimator android:propertyName="strokeAlpha" android:startOffset="562" android:duration="128" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="pedaco">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:startOffset="520" android:duration="170">
+                <aapt:attr name="android:interpolator">
+                    <pathInterpolator android:controlX1="0.4" android:controlY1="0" android:controlX2="0.9" android:controlY2="0.6" />
+                </aapt:attr>
+                <propertyValuesHolder android:propertyName="translateX" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="0" />
+                    <keyframe android:fraction="0.25" android:value="1.5" />
+                    <keyframe android:fraction="1" android:value="6" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="translateY" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="0" />
+                    <keyframe android:fraction="0.25" android:value="-2" />
+                    <keyframe android:fraction="1" android:value="10" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="rotation" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="0" />
+                    <keyframe android:fraction="0.25" android:value="8" />
+                    <keyframe android:fraction="1" android:value="28" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="1" />
+                    <keyframe android:fraction="0.25" android:value="1" />
+                    <keyframe android:fraction="1" android:value="0.55" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="1" />
+                    <keyframe android:fraction="0.25" android:value="1" />
+                    <keyframe android:fraction="1" android:value="0.55" />
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+
+    <!-- As linhas: 140 ms cada, começando em 100, 210 e 320 ms -->
+    <target android:name="linha1">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="strokeAlpha" android:startOffset="100" android:duration="1" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" />
+                <objectAnimator android:propertyName="trimPathEnd" android:startOffset="100" android:duration="140" android:valueFrom="0" android:valueTo="1" android:valueType="floatType">
+                    <aapt:attr name="android:interpolator">
+                        <pathInterpolator android:controlX1="0.45" android:controlY1="0" android:controlX2="0.25" android:controlY2="1" />
+                    </aapt:attr>
+                </objectAnimator>
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="linha2">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="strokeAlpha" android:startOffset="210" android:duration="1" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" />
+                <objectAnimator android:propertyName="trimPathEnd" android:startOffset="210" android:duration="140" android:valueFrom="0" android:valueTo="1" android:valueType="floatType">
+                    <aapt:attr name="android:interpolator">
+                        <pathInterpolator android:controlX1="0.45" android:controlY1="0" android:controlX2="0.25" android:controlY2="1" />
+                    </aapt:attr>
+                </objectAnimator>
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="linha3">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="strokeAlpha" android:startOffset="320" android:duration="1" android:valueFrom="0" android:valueTo="1" android:valueType="floatType" />
+                <objectAnimator android:propertyName="trimPathEnd" android:startOffset="320" android:duration="140" android:valueFrom="0" android:valueTo="1" android:valueType="floatType">
+                    <aapt:attr name="android:interpolator">
+                        <pathInterpolator android:controlX1="0.45" android:controlY1="0" android:controlX2="0.25" android:controlY2="1" />
+                    </aapt:attr>
+                </objectAnimator>
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- O tranco e o balanço da notinha: 520–720 ms -->
+    <target android:name="nota">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:startOffset="520" android:duration="200" android:interpolator="@android:interpolator/decelerate_quad">
+                <propertyValuesHolder android:propertyName="rotation" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="-6" />
+                    <keyframe android:fraction="0.3" android:value="-10" />
+                    <keyframe android:fraction="0.65" android:value="-4" />
+                    <keyframe android:fraction="1" android:value="-6" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="1" />
+                    <keyframe android:fraction="0.3" android:value="0.95" />
+                    <keyframe android:fraction="0.65" android:value="1.02" />
+                    <keyframe android:fraction="1" android:value="1" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="1" />
+                    <keyframe android:fraction="0.3" android:value="0.95" />
+                    <keyframe android:fraction="0.65" android:value="1.02" />
+                    <keyframe android:fraction="1" android:value="1" />
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+
+    <!-- As migalhas pulam do ponto da mordida até o lugar delas no ícone -->
+    <target android:name="migalha1">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:startOffset="550" android:duration="190">
+                <aapt:attr name="android:interpolator">
+                    <pathInterpolator android:controlX1="0.2" android:controlY1="0.8" android:controlX2="0.2" android:controlY2="1" />
+                </aapt:attr>
+                <propertyValuesHolder android:propertyName="translateX" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="-5" />
+                    <keyframe android:fraction="0.55" android:value="1" />
+                    <keyframe android:fraction="1" android:value="0" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="translateY" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="4" />
+                    <keyframe android:fraction="0.55" android:value="-2" />
+                    <keyframe android:fraction="1" android:value="0" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="0" />
+                    <keyframe android:fraction="0.55" android:value="1.3" />
+                    <keyframe android:fraction="1" android:value="1" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="0" />
+                    <keyframe android:fraction="0.55" android:value="1.3" />
+                    <keyframe android:fraction="1" android:value="1" />
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+    <target android:name="migalha2">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:startOffset="575" android:duration="190">
+                <aapt:attr name="android:interpolator">
+                    <pathInterpolator android:controlX1="0.2" android:controlY1="0.8" android:controlX2="0.2" android:controlY2="1" />
+                </aapt:attr>
+                <propertyValuesHolder android:propertyName="translateX" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="-5" />
+                    <keyframe android:fraction="0.55" android:value="1" />
+                    <keyframe android:fraction="1" android:value="0" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="translateY" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="3" />
+                    <keyframe android:fraction="0.55" android:value="-2" />
+                    <keyframe android:fraction="1" android:value="0" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="0" />
+                    <keyframe android:fraction="0.55" android:value="1.3" />
+                    <keyframe android:fraction="1" android:value="1" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="0" />
+                    <keyframe android:fraction="0.55" android:value="1.3" />
+                    <keyframe android:fraction="1" android:value="1" />
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+    <target android:name="migalha3">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:startOffset="560" android:duration="220" android:interpolator="@android:interpolator/decelerate_quad">
+                <propertyValuesHolder android:propertyName="translateX" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="-7" />
+                    <keyframe android:fraction="0.4" android:value="2" />
+                    <keyframe android:fraction="1" android:value="6" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="translateY" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="5" />
+                    <keyframe android:fraction="0.4" android:value="-4" />
+                    <keyframe android:fraction="1" android:value="9" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="0" />
+                    <keyframe android:fraction="0.4" android:value="1" />
+                    <keyframe android:fraction="1" android:value="0.7" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="0" />
+                    <keyframe android:fraction="0.4" android:value="1" />
+                    <keyframe android:fraction="1" android:value="0.7" />
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+    <target android:name="migalha3Cor">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:startOffset="648" android:duration="132" android:valueFrom="1" android:valueTo="0" android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+</animated-vector>

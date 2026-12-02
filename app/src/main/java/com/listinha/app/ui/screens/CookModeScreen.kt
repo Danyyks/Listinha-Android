@@ -89,7 +89,7 @@ fun CookModeScreen(
     onClose: () -> Unit,
 ) {
     BackHandler(onBack = onClose)
-    // Sempre no sabor noite: tela escura cansa menos no fogão e gasta menos bateria.
+    // Sempre no sabor cacau: tela escura cansa menos no fogão e gasta menos bateria.
     AreaTheme(Area.COZINHAR) {
         Surface(modifier = Modifier.fillMaxSize(), color = LocalFlavor.current.bg) {
             CookModeContent(recipeName, ingredients, steps, onClose)

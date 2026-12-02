@@ -2,6 +2,16 @@
 
 > Limite da Play Store: 500 caracteres por idioma. Copiar o bloco entre as tags `<pt-BR>`.
 
+## 3.0 (versionCode 5) — cores novas e abertura animada
+
+<pt-BR>
+A Listinha ganhou cores novas!
+• Paleta pastel com cara de embalagem antiga, uma dupla de cores para cada parte do app
+• Ícone novo, em roxo ameixa
+• Abertura animada: a notinha é escrita e leva uma mordida
+• Tudo em tema claro e escuro
+</pt-BR>
+
 ## 2.0 (versionCode 4) — visual novo
 
 <pt-BR>
