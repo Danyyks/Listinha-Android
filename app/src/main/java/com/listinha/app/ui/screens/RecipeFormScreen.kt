@@ -60,6 +60,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
@@ -121,7 +122,11 @@ fun RecipeFormScreen(
     var name by rememberSaveable { mutableStateOf(base?.name ?: "") }
     var minutes by rememberSaveable { mutableStateOf(base?.minutes?.takeIf { it > 0 }?.toString() ?: "") }
     var servings by rememberSaveable { mutableStateOf(base?.servings?.takeIf { base.id.isNotBlank() || it > 1 }?.toString() ?: "") }
-    var ingredientsText by rememberSaveable { mutableStateOf(base?.ingredients?.let(::ingredientsToText) ?: "") }
+    // O "de" entre medida e nome ("500 g de frango") só existe no app em português.
+    val portugues = LocalConfiguration.current.locales[0].language == "pt"
+    var ingredientsText by rememberSaveable {
+        mutableStateOf(base?.ingredients?.let { ingredientsToText(it, portugues) } ?: "")
+    }
     var stepsText by rememberSaveable { mutableStateOf(base?.steps?.let(::stepsToText) ?: "") }
     var sourceUrl by rememberSaveable { mutableStateOf(base?.sourceUrl ?: "") }
     // Foto (base64) — "" = sem foto (aí aparece a capa automática).

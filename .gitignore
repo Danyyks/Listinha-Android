@@ -31,3 +31,7 @@ store/testers.md
 # logs gerados pelo Emulator Suite
 firebase-debug.log
 firestore-debug.log
+
+# Pacotes de release (.aab/.apk) gerados no Android Studio: vão para a Play, não para o Git.
+/app/release/
+*.aab

@@ -146,7 +146,9 @@ fun parseIngredientLine(raw: String): RecipeIngredient? {
 
 // Um ingrediente salvo -> a linha de texto que o usuário edita.
 // O formato é pensado para voltar IGUAL quando for lido de novo.
-fun formatIngredientLine(ing: RecipeIngredient): String {
+// [portuguese] decide o "de" entre medida e nome: "500 g de frango"
+// no app em português, "500 g chicken" no app em inglês.
+fun formatIngredientLine(ing: RecipeIngredient, portuguese: Boolean = true): String {
     val name = ing.name.trim()
     val qty = ing.quantity.trim()
     if (qty.isEmpty()) return name
@@ -158,8 +160,8 @@ fun formatIngredientLine(ing: RecipeIngredient): String {
         tasteOnly.matches(qty) -> "$name $qty"
         // "2 cups" + "Flour" -> "2 cups flour" (inglês não usa "de").
         qtyWithUnit.matches(qty) && englishUnit.containsMatchIn(qty) -> "$qty $lowerName"
-        // "500 g" + "Frango" -> "500 g de frango".
-        qtyWithUnit.matches(qty) -> "$qty de $lowerName"
+        // "500 g" + "Frango" -> "500 g de frango" (em inglês, "500 g chicken").
+        qtyWithUnit.matches(qty) -> if (portuguese) "$qty de $lowerName" else "$qty $lowerName"
         // "3" + "Ovos" -> "3 ovos".
         qtyNumberOnly.matches(qty) -> "$qty $lowerName"
         else -> "$name ($qty)"
@@ -184,8 +186,8 @@ fun parseIngredients(text: String): List<RecipeIngredient> =
     text.lines().mapNotNull { parseIngredientLine(it) }
 
 // Lista de ingredientes -> texto (um por linha), para editar.
-fun ingredientsToText(list: List<RecipeIngredient>): String =
-    list.joinToString("\n") { formatIngredientLine(it) }
+fun ingredientsToText(list: List<RecipeIngredient>, portuguese: Boolean = true): String =
+    list.joinToString("\n") { formatIngredientLine(it, portuguese) }
 
 // ------------------------------------------------------------
 //  Passos do modo de preparo (um por linha)
@@ -216,6 +218,7 @@ private val categoryPhrases = listOf(
     "noz moscada" to "mercearia", "cheiro verde" to "verduras", "olive oil" to "mercearia",
     "baking powder" to "mercearia", "baking soda" to "mercearia", "bell pepper" to "verduras",
     "ice cream" to "congelados", "ground beef" to "carnes", "carne moida" to "carnes",
+    "pastry dough" to "mercearia", "pie crust" to "mercearia",
     "papel aluminio" to "outros", "papel manteiga" to "outros",
 )
 
@@ -243,7 +246,7 @@ private val categoryWords = mapOf(
     "laticinios" to listOf(
         "leite", "queijo", "mussarela", "mucarela", "parmesao", "requeijao", "iogurte", "manteiga",
         "margarina", "nata", "ricota", "catupiry", "ovo", "gema", "clara", "milk", "cheese", "butter",
-        "yogurt", "cream", "egg",
+        "yogurt", "cream", "egg", "mozzarella", "parmesan", "cheddar", "ricotta",
     ),
     "padaria" to listOf("pao", "paes", "bisnaguinha", "torrada", "croissant", "bread", "bun", "tortilla"),
     "mercearia" to listOf(
@@ -252,7 +255,7 @@ private val categoryWords = mapOf(
         "amido", "maisena", "fuba", "polvilho", "tapioca", "lentilha", "caldo", "tempero", "oregano",
         "colorau", "paprica", "paprika", "canela", "cominho", "louro", "curry", "mostarda", "ketchup",
         "maionese", "shoyu", "molho", "flour", "sugar", "salt", "rice", "beans", "pasta", "oil",
-        "vinegar", "yeast", "cinnamon",
+        "vinegar", "yeast", "cinnamon", "dough", "noodles", "spaghetti", "pepper",
     ),
     "congelados" to listOf("congelado", "congelada", "sorvete", "nuggets", "frozen"),
     "snacks" to listOf("salgadinho", "amendoim", "pipoca", "biscoito", "bolacha", "chips", "crackers", "popcorn", "peanut"),

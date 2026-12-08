@@ -75,5 +75,6 @@ meal planning, ingredients list, budget, cooking mode.
 | Título | `Listinha - Grocery List` |
 | Descrição curta | bloco acima |
 | Descrição completa | bloco acima |
-| Ícone e banner | os mesmos da ficha em pt-BR (sem texto em português) |
-| Capturas de tela | por enquanto, as da ficha em pt-BR; versão em inglês é o próximo passo |
+| Ícone | o mesmo da ficha em pt-BR |
+| Banner | `store/screenshots/en/feature-graphic.png` |
+| Capturas de tela | `store/screenshots/en/01_capa.png` a `07_orcamento.png`, na ordem |

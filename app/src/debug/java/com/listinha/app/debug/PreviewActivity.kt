@@ -46,6 +46,7 @@ import java.io.File
 //      --es tela lista --es tema claro
 //  Telas: boasvindas, lista, vazia, compra, receitas, semreceitas,
 //  detalhe, nova, escrita, cozinhar, perfil. Temas: claro, escuro.
+//  Com --es dados en, os dados de exemplo vêm em inglês (prints en-US).
 // ============================================================
 
 class PreviewActivity : ComponentActivity() {
@@ -55,10 +56,11 @@ class PreviewActivity : ComponentActivity() {
         enableEdgeToEdge()
         val tela = intent.getStringExtra("tela") ?: "lista"
         val escuro = intent.getStringExtra("tema") == "escuro"
+        val en = intent.getStringExtra("dados") == "en"
         val foto = fotoDeExemplo()
         val fotosReais = fotosDosPrints()
         setContent {
-            ListinhaTheme(darkTheme = escuro) { Vitrine(tela, foto, fotosReais) }
+            ListinhaTheme(darkTheme = escuro) { Vitrine(tela, foto, fotosReais, if (en) DADOS_EN else DADOS_PT) }
         }
     }
 
@@ -77,104 +79,154 @@ class PreviewActivity : ComponentActivity() {
     }
 }
 
-private val itensExemplo = listOf(
-    Item("1", "Espaguete", "mercearia", 12.90, 1.0),
-    Item("2", "Bacon em cubos", "carnes", 18.50, 1.0, bought = true),
-    Item("3", "Ovos caipira", "laticinios", 16.0, 2.0),
-    Item("4", "Parmesão ralado", "laticinios", 14.90, 1.0),
-    Item("5", "Morango", "frutas", 9.90, 2.0, bought = true),
+// Textos de exemplo num idioma: a lista, as receitas e a receita escrita à mão.
+private class Dados(
+    val pessoa: String,
+    val email: String,
+    val itens: List<Item>,
+    val receitas: (Map<String, String>) -> List<Recipe>,
+    val escrita: Recipe,
 )
 
-private fun receita(id: String, nome: String, foto: String, minutos: Int) = Recipe(
-    id = id,
-    name = nome,
-    servings = 4,
-    minutes = minutos,
-    photo = foto,
+private fun receita(id: String, nome: String, foto: String, minutos: Int, base: Recipe) =
+    base.copy(id = id, name = nome, photo = foto, minutes = minutos)
+
+// ---------- Português ----------
+private val baseCarbonaraPt = Recipe(
+    servings = 2,
     ingredients = listOf(
-        RecipeIngredient("Espaguete", "mercearia", "500 g"),
-        RecipeIngredient("Bacon em cubos", "carnes", "200 g"),
-        RecipeIngredient("Ovos", "laticinios", "3 unidades"),
-        RecipeIngredient("Parmesão ralado", "laticinios", "100 g"),
+        RecipeIngredient("Espaguete", "mercearia", "200 g"),
+        RecipeIngredient("Bacon em cubos", "carnes", "100 g"),
+        RecipeIngredient("Gemas", "laticinios", "3 unidades"),
+        RecipeIngredient("Parmesão ralado", "laticinios", "50 g"),
+        RecipeIngredient("Pimenta-do-reino", "mercearia", "a gosto"),
     ),
     steps = listOf(
         "Cozinhe o espaguete em água fervente com sal por 10 minutos.",
         "Doure o bacon na frigideira até ficar crocante.",
-        "Misture os ovos com o parmesão e junte à massa fora do fogo.",
+        "Misture as gemas com o parmesão e junte à massa fora do fogo.",
     ),
 )
 
-// Conjunto usado nos prints da loja: a carbonara abre o detalhe e o modo cozinhar.
-private fun receitasDosPrints(fotos: Map<String, String>): List<Recipe> {
-    fun demo(nome: String, chave: String, minutos: Int) = receita(chave, nome, fotos[chave].orEmpty(), minutos)
-    return listOf(
-        demo("Carbonara", "carbonara", 25).copy(
-            servings = 2,
-            ingredients = listOf(
-                RecipeIngredient("Espaguete", "mercearia", "200 g"),
-                RecipeIngredient("Bacon em cubos", "carnes", "100 g"),
-                RecipeIngredient("Gemas", "laticinios", "3 unidades"),
-                RecipeIngredient("Parmesão ralado", "laticinios", "50 g"),
-                RecipeIngredient("Pimenta-do-reino", "mercearia", "a gosto"),
-            ),
-            steps = listOf(
-                "Cozinhe o espaguete em água fervente com sal por 10 minutos.",
-                "Doure o bacon na frigideira até ficar crocante.",
-                "Misture as gemas com o parmesão e junte à massa fora do fogo.",
-            ),
-        ),
-        demo("Sorvete de 2 ingredientes", "sorvete", 10),
-        demo("Donut de air fryer", "donuts", 25),
-        demo("Pastel de air fryer", "pastel", 20),
-        demo("Lasanha de frigideira", "lasanha", 30),
-        demo("Cookie de frigideira", "cookies", 20),
-    )
-}
+// Demais receitas da grade: só nome, foto e tempo aparecem; 4 ingredientes = "4 itens".
+private val baseGradePt = baseCarbonaraPt.copy(servings = 4, ingredients = baseCarbonaraPt.ingredients.take(4))
 
-// Receita nova sendo escrita à mão (print "um ingrediente por linha").
-// Sem id e sem foto: o formulário abre como "Nova receita".
-private val receitaEscrita = Recipe(
-    name = "Pastel de air fryer",
-    servings = 4,
-    minutes = 20,
-    ingredients = parseIngredients(
-        "1 pacote de massa de pastel\n300 g de carne moída\n1 cebola picada\n" +
-            "200 g de muçarela ralada\nAzeite para pincelar",
+private val DADOS_PT = Dados(
+    pessoa = "Ana Souza",
+    email = "ana@exemplo.com",
+    itens = listOf(
+        Item("1", "Espaguete", "mercearia", 12.90, 1.0),
+        Item("2", "Bacon em cubos", "carnes", 18.50, 1.0, bought = true),
+        Item("3", "Ovos caipira", "laticinios", 16.0, 2.0),
+        Item("4", "Parmesão ralado", "laticinios", 14.90, 1.0),
+        Item("5", "Morango", "frutas", 9.90, 2.0, bought = true),
+    ),
+    // A carbonara abre o detalhe e o modo cozinhar.
+    receitas = { f ->
+        listOf(
+            receita("carbonara", "Carbonara", f["carbonara"].orEmpty(), 25, baseCarbonaraPt),
+            receita("sorvete", "Sorvete de 2 ingredientes", f["sorvete"].orEmpty(), 10, baseGradePt),
+            receita("donuts", "Donut de air fryer", f["donuts"].orEmpty(), 25, baseGradePt),
+            receita("pastel", "Pastel de air fryer", f["pastel"].orEmpty(), 20, baseGradePt),
+            receita("lasanha", "Lasanha de frigideira", f["lasanha"].orEmpty(), 30, baseGradePt),
+            receita("cookies", "Cookie de frigideira", f["cookies"].orEmpty(), 20, baseGradePt),
+        )
+    },
+    // Receita nova sendo escrita à mão (print "um ingrediente por linha"): sem id, abre como "Nova receita".
+    escrita = Recipe(
+        name = "Pastel de air fryer",
+        servings = 4,
+        minutes = 20,
+        ingredients = parseIngredients(
+            "1 pacote de massa de pastel\n300 g de carne moída\n1 cebola picada\n" +
+                "200 g de muçarela ralada\nAzeite para pincelar",
+        ),
+        steps = listOf(
+            "Refogue a carne com a cebola.",
+            "Recheie a massa e feche com um garfo.",
+            "Pincele azeite e asse a 200 °C por 12 minutos.",
+        ),
+    ),
+)
+
+// ---------- English ----------
+private val baseCarbonaraEn = Recipe(
+    servings = 2,
+    ingredients = listOf(
+        RecipeIngredient("Spaghetti", "mercearia", "200 g"),
+        RecipeIngredient("Diced bacon", "carnes", "100 g"),
+        RecipeIngredient("Egg yolks", "laticinios", "3"),
+        RecipeIngredient("Grated parmesan", "laticinios", "50 g"),
+        RecipeIngredient("Black pepper", "mercearia", "to taste"),
     ),
     steps = listOf(
-        "Refogue a carne com a cebola.",
-        "Recheie a massa e feche com um garfo.",
-        "Pincele azeite e asse a 200 °C por 12 minutos.",
+        "Cook the spaghetti in salted boiling water for 10 minutes.",
+        "Fry the bacon in a skillet until crispy.",
+        "Mix the yolks with the parmesan and stir into the pasta off the heat.",
+    ),
+)
+
+private val baseGradeEn = baseCarbonaraEn.copy(servings = 4, ingredients = baseCarbonaraEn.ingredients.take(4))
+
+private val DADOS_EN = Dados(
+    pessoa = "Emma Carter",
+    email = "emma@example.com",
+    itens = listOf(
+        Item("1", "Spaghetti", "mercearia", 12.90, 1.0),
+        Item("2", "Diced bacon", "carnes", 18.50, 1.0, bought = true),
+        Item("3", "Free-range eggs", "laticinios", 16.0, 2.0),
+        Item("4", "Grated parmesan", "laticinios", 14.90, 1.0),
+        Item("5", "Strawberries", "frutas", 9.90, 2.0, bought = true),
+    ),
+    receitas = { f ->
+        listOf(
+            receita("carbonara", "Carbonara", f["carbonara"].orEmpty(), 25, baseCarbonaraEn),
+            receita("sorvete", "2-ingredient ice cream", f["sorvete"].orEmpty(), 10, baseGradeEn),
+            receita("donuts", "Air fryer donuts", f["donuts"].orEmpty(), 25, baseGradeEn),
+            receita("pastel", "Air fryer empanadas", f["pastel"].orEmpty(), 20, baseGradeEn),
+            receita("lasanha", "Skillet lasagna", f["lasanha"].orEmpty(), 30, baseGradeEn),
+            receita("cookies", "Skillet cookie", f["cookies"].orEmpty(), 20, baseGradeEn),
+        )
+    },
+    escrita = Recipe(
+        name = "Air fryer empanadas",
+        servings = 4,
+        minutes = 20,
+        ingredients = parseIngredients(
+            "1 pack of empanada dough\n300 g ground beef\n1 onion, chopped\n" +
+                "200 g shredded mozzarella\nOlive oil for brushing",
+        ),
+        steps = listOf(
+            "Brown the beef with the onion.",
+            "Fill the dough and seal the edges with a fork.",
+            "Brush with olive oil and air fry at 400 °F for 12 minutes.",
+        ),
     ),
 )
 
 @Composable
-private fun Vitrine(tela: String, foto: String, fotosReais: Map<String, String>) {
-    var itens by remember { mutableStateOf(if (tela == "vazia") emptyList() else itensExemplo) }
+private fun Vitrine(tela: String, foto: String, fotosReais: Map<String, String>, dados: Dados) {
+    var itens by remember { mutableStateOf(if (tela == "vazia") emptyList() else dados.itens) }
     var compra by remember { mutableStateOf(tela == "compra") }
     val receitas = remember {
-        if (fotosReais.isNotEmpty()) receitasDosPrints(fotosReais) else listOf(
-            receita("1", "Pastel de air fryer", foto, 20),
-            receita("2", "Carbonara", "", 25),
-            receita("3", "Sorvete de 2 ingredientes", foto, 10),
-            receita("4", "Smash burger", "", 20),
-        )
+        // Sem fotos copiadas para o aparelho, todas usam a foto de exemplo do app.
+        dados.receitas(fotosReais.ifEmpty { mapOf("carbonara" to foto, "pastel" to foto, "sorvete" to foto) })
     }
 
     when (tela) {
         "boasvindas" -> LoginScreen(isLoading = false, errorMessage = null, onSignIn = {})
         "detalhe" -> RecipeDetailScreen(receitas[0], {}, {}, {}, {}, {})
         "nova" -> AreaTheme(Area.NOVA_RECEITA) { RecipeFormScreen(null, {}, {}) }
-        "escrita" -> AreaTheme(Area.NOVA_RECEITA) { RecipeFormScreen(null, {}, {}, draft = receitaEscrita) }
+        "escrita" -> AreaTheme(Area.NOVA_RECEITA) { RecipeFormScreen(null, {}, {}, draft = dados.escrita) }
         "cozinhar" -> CookModeScreen(receitas[0].name, receitas[0].ingredients, receitas[0].steps, {})
         else -> Column(Modifier.fillMaxSize()) {
             Box(Modifier.weight(1f)) {
                 when (tela) {
                     "receitas" -> AreaTheme(Area.RECEITAS) { RecipesGridScreen(receitas, {}, {}, {}) }
                     "semreceitas" -> AreaTheme(Area.RECEITAS) { RecipesGridScreen(emptyList(), {}, {}, {}) }
-                    "perfil" -> ProfileScreen("Ana Souza", "ana@exemplo.com", null, 12, 150.0, "auto", {}, {}, {}, {})
+                    "perfil" -> ProfileScreen(dados.pessoa, dados.email, null, 12, 150.0, "auto", {}, {}, {}, {})
                     else -> ListScreen(
-                        userName = "Ana Souza",
+                        userName = dados.pessoa,
                         items = itens,
                         priceHistory = emptyMap(),
                         budget = 150.0,

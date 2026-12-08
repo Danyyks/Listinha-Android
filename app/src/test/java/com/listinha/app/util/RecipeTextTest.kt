@@ -85,6 +85,25 @@ class RecipeTextTest {
     }
 
     @Test
+    fun `app em ingles nao poe o de entre medida e nome`() {
+        val carne = RecipeIngredient("Ground beef", "carnes", "300 g")
+        assertEquals("300 g ground beef", formatIngredientLine(carne, portuguese = false))
+        assertEquals("300 g de ground beef", formatIngredientLine(carne, portuguese = true))
+        val originais = listOf(carne, RecipeIngredient("Shredded mozzarella", "laticinios", "200 g"))
+        val devolta = parseIngredients(ingredientsToText(originais, portuguese = false))
+        assertEquals(originais.map { it.name to it.quantity }, devolta.map { it.name to it.quantity })
+    }
+
+    @Test
+    fun `categorias em ingles`() {
+        assertEquals("laticinios", guessCategory("Shredded mozzarella"))
+        assertEquals("mercearia", guessCategory("Empanada dough"))
+        assertEquals("mercearia", guessCategory("Black pepper"))
+        assertEquals("verduras", guessCategory("Bell pepper"))
+        assertEquals("carnes", guessCategory("Ground beef"))
+    }
+
+    @Test
     fun `passos tiram a numeracao colada`() {
         val passos = parseSteps("1. Bata os ovos.\n2) Misture a farinha.\n\nPasso 3: Asse por 40 minutos.\n• Sirva.")
         assertEquals(listOf("Bata os ovos.", "Misture a farinha.", "Asse por 40 minutos.", "Sirva."), passos)

@@ -28,3 +28,16 @@ python store/screenshots/make_prints.py store/screenshots/src store/screenshots
 ```
 
 O `feature-graphic.png` gerado vai para `store/feature-graphic.png`.
+
+### Versão em inglês (ficha en-US)
+
+Os prints em inglês ficam em `en/` e usam as mesmas fotos. As telas do app em inglês
+(`en/src/img/tela_*.jpg`) vêm da `PreviewActivity` com o app em inglês e `--es dados en`.
+Os textos são trocados por `en/traduzir.py`, a partir dos HTML em português:
+
+```bash
+python store/screenshots/en/traduzir.py
+python store/screenshots/make_prints.py store/screenshots/en/src store/screenshots/en
+```
+
+O banner em inglês sai em `en/feature-graphic.png`.
