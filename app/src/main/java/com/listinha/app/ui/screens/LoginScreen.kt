@@ -1,5 +1,6 @@
 package com.listinha.app.ui.screens
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -73,7 +74,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 @Composable
 fun LoginScreen(
     isLoading: Boolean,
-    errorMessage: String?,
+    @StringRes errorMessage: Int?,
     onSignIn: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -94,7 +95,7 @@ fun LoginScreen(
                     modifier = Modifier.fillMaxSize(),
                 )
                 BrandTitle(
-                    "Deu vontade?\nVirou *lista.*",
+                    stringResource(R.string.login_title),
                     fontSize = 52.sp,
                     color = AmeixaFunda,
                     textAlign = TextAlign.Center,
@@ -119,12 +120,12 @@ fun LoginScreen(
                         .clearAndSetSemantics { },
                     contentPadding = 14.dp,
                 ) {
-                    BrandTitle("*Smash burger*", fontSize = 21.sp, color = Ameixa)
+                    BrandTitle(stringResource(R.string.login_ticket_title), fontSize = 21.sp, color = Ameixa)
                     Spacer(Modifier.height(8.dp))
-                    TicketLine("Pão brioche", true)
-                    TicketLine("Carne moída", true)
-                    TicketLine("Cheddar", true)
-                    TicketLine("Bacon", false)
+                    TicketLine(stringResource(R.string.login_ticket_1), true)
+                    TicketLine(stringResource(R.string.login_ticket_2), true)
+                    TicketLine(stringResource(R.string.login_ticket_3), true)
+                    TicketLine(stringResource(R.string.login_ticket_4), false)
                 }
 
                 // O painel goiaba fica sobre a foto, com os cantos arredondados.
@@ -178,7 +179,7 @@ fun LoginScreen(
                                 modifier = Modifier.size(22.dp),
                             )
                             Spacer(Modifier.width(12.dp))
-                            Text(text = "Continuar com Google", fontSize = capFontScale(17.sp, 1.2f), fontWeight = FontWeight.ExtraBold, maxLines = 2)
+                            Text(text = stringResource(R.string.login_google), fontSize = capFontScale(17.sp, 1.2f), fontWeight = FontWeight.ExtraBold, maxLines = 2)
                         }
                     }
 
@@ -191,7 +192,7 @@ fun LoginScreen(
                         )
                         Spacer(Modifier.width(8.dp))
                         Text(
-                            text = "Entrar é rápido e seguro",
+                            text = stringResource(R.string.login_safe),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = GoiabaApoio,
@@ -200,7 +201,7 @@ fun LoginScreen(
 
                     if (errorMessage != null) {
                         Text(
-                            text = errorMessage,
+                            text = stringResource(errorMessage),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
                             color = Petroleo,

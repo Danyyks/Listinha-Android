@@ -1,6 +1,21 @@
 # Notas de versão (o que aparece em "Novidades" na Play Store)
 
-> Limite da Play Store: 500 caracteres por idioma. Copiar o bloco entre as tags `<pt-BR>`.
+> Limite da Play Store: 500 caracteres por idioma. Desde a 3.1 são dois blocos: `<pt-BR>` e `<en-US>` (colar os dois juntos no campo de notas).
+
+## 3.1 (versionCode 6) — inglês e moeda do país
+
+<pt-BR>
+A Listinha agora fala inglês!
+• Escolha o idioma no Perfil: Auto, Português ou English
+• Os preços aparecem na moeda do seu país
+• Criar receita ficou mais simples: um ingrediente por linha e a Listinha separa as categorias sozinha
+</pt-BR>
+<en-US>
+Listinha now speaks English!
+• Pick your language in Profile: Auto, Português or English
+• Prices show up in your country's currency
+• Save your recipes and send the ingredients to your shopping list in one tap
+</en-US>
 
 ## 3.0 (versionCode 5) — cores novas e abertura animada
 

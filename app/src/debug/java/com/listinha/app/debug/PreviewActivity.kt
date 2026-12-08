@@ -1,5 +1,7 @@
 package com.listinha.app.debug
 
+import com.listinha.app.util.parseIngredients
+import com.listinha.app.util.initMoney
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Bundle
@@ -43,12 +45,13 @@ import java.io.File
 //    adb shell am start -n com.danyks.listinha/com.listinha.app.debug.PreviewActivity \
 //      --es tela lista --es tema claro
 //  Telas: boasvindas, lista, vazia, compra, receitas, semreceitas,
-//  detalhe, nova, colada, cozinhar, perfil. Temas: claro, escuro.
+//  detalhe, nova, escrita, cozinhar, perfil. Temas: claro, escuro.
 // ============================================================
 
 class PreviewActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        initMoney(applicationContext)
         enableEdgeToEdge()
         val tela = intent.getStringExtra("tela") ?: "lista"
         val escuro = intent.getStringExtra("tema") == "escuro"
@@ -122,24 +125,27 @@ private fun receitasDosPrints(fotos: Map<String, String>): List<Recipe> {
         ),
         demo("Sorvete de 2 ingredientes", "sorvete", 10),
         demo("Donut de air fryer", "donuts", 25),
-        demo("Morango com chocolate", "morango", 15),
+        demo("Pastel de air fryer", "pastel", 20),
         demo("Lasanha de frigideira", "lasanha", 30),
         demo("Cookie de frigideira", "cookies", 20),
     )
 }
 
-private val rascunhoColado = Recipe(
-    name = "Cookie de frigideira",
+// Receita nova sendo escrita à mão (print "um ingrediente por linha").
+// Sem id e sem foto: o formulário abre como "Nova receita".
+private val receitaEscrita = Recipe(
+    name = "Pastel de air fryer",
     servings = 4,
     minutes = 20,
-    ingredients = listOf(
-        RecipeIngredient("Manteiga", "laticinios", "100 g"),
-        RecipeIngredient("Açúcar mascavo", "mercearia", "1 xícara"),
-        RecipeIngredient("Ovo", "laticinios", "1 unidade"),
-        RecipeIngredient("Farinha de trigo", "mercearia", "1 e 1/2 xícara"),
-        RecipeIngredient("Chocolate", "doces", "150 g"),
+    ingredients = parseIngredients(
+        "1 pacote de massa de pastel\n300 g de carne moída\n1 cebola picada\n" +
+            "200 g de muçarela ralada\nAzeite para pincelar",
     ),
-    steps = listOf("Misture a manteiga com o açúcar e o ovo.", "Junte a farinha e o chocolate.", "Asse na frigideira por 20 minutos."),
+    steps = listOf(
+        "Refogue a carne com a cebola.",
+        "Recheie a massa e feche com um garfo.",
+        "Pincele azeite e asse a 200 °C por 12 minutos.",
+    ),
 )
 
 @Composable
@@ -148,7 +154,7 @@ private fun Vitrine(tela: String, foto: String, fotosReais: Map<String, String>)
     var compra by remember { mutableStateOf(tela == "compra") }
     val receitas = remember {
         if (fotosReais.isNotEmpty()) receitasDosPrints(fotosReais) else listOf(
-            receita("1", "Morango com chocolate", foto, 15),
+            receita("1", "Pastel de air fryer", foto, 20),
             receita("2", "Carbonara", "", 25),
             receita("3", "Sorvete de 2 ingredientes", foto, 10),
             receita("4", "Smash burger", "", 20),
@@ -158,14 +164,14 @@ private fun Vitrine(tela: String, foto: String, fotosReais: Map<String, String>)
     when (tela) {
         "boasvindas" -> LoginScreen(isLoading = false, errorMessage = null, onSignIn = {})
         "detalhe" -> RecipeDetailScreen(receitas[0], {}, {}, {}, {}, {})
-        "nova" -> AreaTheme(Area.NOVA_RECEITA) { RecipeFormScreen(null, null, false, {}, {}) }
-        "colada" -> AreaTheme(Area.NOVA_RECEITA) { RecipeFormScreen(null, rascunhoColado, false, {}, {}) }
+        "nova" -> AreaTheme(Area.NOVA_RECEITA) { RecipeFormScreen(null, {}, {}) }
+        "escrita" -> AreaTheme(Area.NOVA_RECEITA) { RecipeFormScreen(null, {}, {}, draft = receitaEscrita) }
         "cozinhar" -> CookModeScreen(receitas[0].name, receitas[0].ingredients, receitas[0].steps, {})
         else -> Column(Modifier.fillMaxSize()) {
             Box(Modifier.weight(1f)) {
                 when (tela) {
-                    "receitas" -> AreaTheme(Area.RECEITAS) { RecipesGridScreen(receitas, {}, {}, {}, {}) }
-                    "semreceitas" -> AreaTheme(Area.RECEITAS) { RecipesGridScreen(emptyList(), {}, {}, {}, {}) }
+                    "receitas" -> AreaTheme(Area.RECEITAS) { RecipesGridScreen(receitas, {}, {}, {}) }
+                    "semreceitas" -> AreaTheme(Area.RECEITAS) { RecipesGridScreen(emptyList(), {}, {}, {}) }
                     "perfil" -> ProfileScreen("Ana Souza", "ana@exemplo.com", null, 12, 150.0, "auto", {}, {}, {}, {})
                     else -> ListScreen(
                         userName = "Ana Souza",

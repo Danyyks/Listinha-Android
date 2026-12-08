@@ -1,5 +1,8 @@
 package com.listinha.app.ui.components
 
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import com.listinha.app.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -41,7 +44,7 @@ fun ShoppingModeBanner(
 ) {
     val flavor = LocalFlavor.current
     val paper = LocalPaper.current
-    val firstName = userName?.split(" ")?.firstOrNull()?.replace("*", "")?.takeIf { it.isNotBlank() } ?: "você"
+    val firstName = userName?.split(" ")?.firstOrNull()?.replace("*", "")?.takeIf { it.isNotBlank() } ?: stringResource(R.string.you_fallback)
     val allDone = totalCount > 0 && boughtCount == totalCount
     val faltam = totalCount - boughtCount
     val forma = RoundedCornerShape(30.dp)
@@ -57,15 +60,15 @@ fun ShoppingModeBanner(
             .padding(start = 22.dp, end = 22.dp, top = 22.dp, bottom = 20.dp),
     ) {
         if (allDone) {
-            Text("Lista completa, $firstName!", fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, color = flavor.bg)
+            Text(stringResource(R.string.shopping_done_kicker, firstName), fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, color = flavor.bg)
             Spacer(Modifier.height(8.dp))
-            BrandTitle("Arrasou nas *compras.*", fontSize = 38.sp, color = flavor.bg)
+            BrandTitle(stringResource(R.string.shopping_done_title), fontSize = 38.sp, color = flavor.bg)
         } else {
             Text(
                 text = if (boughtCount == 0) {
-                    "Vamos lá, $firstName! Próximo item:"
+                    stringResource(R.string.shopping_start, firstName)
                 } else {
-                    "$firstName, faltam só $faltam ${if (faltam == 1) "item" else "itens"}!"
+                    pluralStringResource(R.plurals.shopping_left, faltam, firstName, faltam)
                 },
                 fontSize = 15.sp,
                 fontWeight = FontWeight.ExtraBold,
@@ -99,7 +102,7 @@ fun ShoppingModeBanner(
 
         Spacer(Modifier.height(8.dp))
         Text(
-            "$boughtCount de $totalCount comprados",
+            stringResource(R.string.shopping_progress, boughtCount, totalCount),
             fontSize = 14.sp,
             fontWeight = FontWeight.Bold,
             color = flavor.bg,

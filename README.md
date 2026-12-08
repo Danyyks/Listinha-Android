@@ -33,9 +33,9 @@ O **Listinha** é um app Android publicado na **Google Play Store**, feito para 
 
 O diferencial está em unir **receitas e lista de compras** no mesmo lugar. Você guarda suas receitas favoritas com foto, ingredientes e modo de preparo e, quando bate a vontade de cozinhar, um toque em **"Adicionar à lista"** joga todos os ingredientes na sua lista de compras, já organizados por categoria e prontos para o supermercado.
 
-Salvar receita também é fácil: cole o texto de um blog ou compartilhe direto do Instagram, do navegador ou do WhatsApp. Quando os ingredientes e os passos vêm em linhas, o Listinha separa quantidades, categorias e passos sozinho; depois é só revisar. Na hora de cozinhar, o modo passo a passo tem timer e mantém a tela acesa.
+Salvar receita também é fácil: você escreve um ingrediente por linha e o Listinha separa a quantidade e a categoria de cada um; depois é só revisar. Na hora de cozinhar, o modo passo a passo tem timer e mantém a tela acesa.
 
-Grátis, sem anúncios, com login pelo Google e sincronização na nuvem.
+Grátis, sem anúncios, em português e inglês, com login pelo Google e sincronização na nuvem.
 
 <br />
 
@@ -51,7 +51,7 @@ Grátis, sem anúncios, com login pelo Google e sincronização na nuvem.
     <td align="center"><img src="store/screenshots/04_so_o_que_falta.png" width="190" /></td>
   </tr>
   <tr>
-    <td align="center"><img src="store/screenshots/05_cola_aqui.png" width="190" /></td>
+    <td align="center"><img src="store/screenshots/05_um_por_linha.png" width="190" /></td>
     <td align="center"><img src="store/screenshots/06_mao_na_massa.png" width="190" /></td>
     <td align="center"><img src="store/screenshots/07_orcamento.png" width="190" /></td>
   </tr>
@@ -73,7 +73,7 @@ Você guarda uma receita e, com um toque, os ingredientes vão para a lista de c
 
 As receitas ficam numa grade com fotos grandes, no estilo do Pinterest. Se uma receita não tem foto, ela ganha uma capa com a inicial do nome.
 
-Para salvar uma receita nova, é só colar o texto de um blog, do WhatsApp ou do Instagram, ou compartilhar direto de outro app. Quando os ingredientes e os passos vêm em linhas separadas, o Listinha separa o nome, as quantidades, as categorias e o modo de preparo, e você só confere antes de salvar.
+Para salvar uma receita nova, você escreve os ingredientes e os passos, um por linha. O Listinha separa sozinho a quantidade e a categoria de cada ingrediente, e você só confere antes de salvar.
 
 Na hora de cozinhar, cada passo aparece sozinho na tela, com letra grande, timer em um toque e a tela sempre acesa.
 
@@ -82,6 +82,8 @@ Dá para mudar o número de porções que as quantidades se ajustam sozinhas. Ta
 Na lista, os itens ficam separados por categoria, como frutas, carnes, mercearia e limpeza. Você pode definir quanto quer gastar e acompanhar o total enquanto compra, e no modo compra é só ir marcando os itens pelos corredores do mercado.
 
 O login é feito com a conta Google, então tudo fica salvo na nuvem. Tem tema claro e escuro, e nenhuma propaganda.
+
+O app fala português e inglês. Ele abre no idioma do celular e, no Perfil, dá para escolher outro. Os preços aparecem na moeda do país do celular: reais no Brasil, dólares nos Estados Unidos, euros em Portugal.
 
 <br />
 
@@ -115,7 +117,7 @@ app/src/main/java/com/listinha/app/
 │   ├── components/   # Componentes e peças da marca (BrandKit: notinha, títulos, botões)
 │   ├── screens/      # Telas (Login, Home, Lista, Receitas, Detalhe, Modo cozinhar, Perfil)
 │   └── theme/        # Sabores por área, tipografia e tema (claro/escuro)
-└── util/            # Moeda, imagem, leitura de receita colada (RecipeText) e contas de cozinha (Cooking)
+└── util/            # Moeda do país, idioma do app, imagem, leitura de ingredientes (RecipeText) e contas de cozinha (Cooking)
 ```
 
 ### Segurança dos dados
@@ -157,11 +159,13 @@ git clone https://github.com/Danyyks/Listinha-Android.git
 
 ### Testes
 
-As regras que leem receita colada, escalam porções e detectam o timer têm testes que rodam no computador, sem emulador. No Android Studio: clique com o botão direito em `app/src/test` → **Run 'Tests in test'**. Pela linha de comando:
+As regras que leem os ingredientes, escalam porções, detectam o timer e formatam a moeda têm testes que rodam no computador, sem emulador. No Android Studio: clique com o botão direito em `app/src/test` → **Run 'Tests in test'**. Pela linha de comando:
 
 ```bash
 gradle testDebugUnitTest
 ```
+
+Um teste também confere se os textos em inglês (`res/values/`) e em português (`res/values-pt/`) têm as mesmas chaves, para nenhuma tela ficar pela metade num dos idiomas.
 
 Regras de segurança, fluxos contra o Firebase Emulator Suite (projeto falso, sem produção) e a vitrine de telas estão em [`docs/testes/README.md`](docs/testes/README.md).
 

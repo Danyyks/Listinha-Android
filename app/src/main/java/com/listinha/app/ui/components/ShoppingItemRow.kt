@@ -1,5 +1,7 @@
 package com.listinha.app.ui.components
 
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -115,7 +117,7 @@ fun ShoppingItemRow(
             PenStrikeText(text = item.name, struck = item.bought, penColor = flavor.title)
             if (item.quantity > 1) {
                 Text(
-                    text = "${item.quantity.toInt()} unidades",
+                    text = pluralStringResource(R.plurals.item_units, item.quantity.toInt(), item.quantity.toInt()),
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = paper.muted,
@@ -145,7 +147,7 @@ fun ShoppingItemRow(
             IconButton(onClick = onDelete) {
                 Icon(
                     painter = painterResource(R.drawable.ic_delete),
-                    contentDescription = "Apagar ${item.name}",
+                    contentDescription = stringResource(R.string.item_delete, item.name),
                     tint = paper.muted,
                     modifier = Modifier.size(19.dp),
                 )

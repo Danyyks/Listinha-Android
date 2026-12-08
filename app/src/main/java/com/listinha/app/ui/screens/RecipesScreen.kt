@@ -69,7 +69,6 @@ import com.listinha.app.ui.theme.LocalFlavor
 import com.listinha.app.ui.theme.LocalPaper
 import com.listinha.app.util.formatDuration
 import com.listinha.app.util.normalize
-import com.listinha.app.util.parseRecipeText
 
 // ============================================================
 //  RecipesScreen.kt  ===  a aba "Receitas"
@@ -87,8 +86,6 @@ internal sealed interface RecipesRoute {
     data class Detail(val recipeId: String) : RecipesRoute
     data class Form(
         val editing: Recipe?,           // null = receita nova
-        val prefill: Recipe? = null,    // rascunho vindo de texto compartilhado
-        val openPaste: Boolean = false, // já abre a caixa "Colar receita"
     ) : RecipesRoute
 }
 
@@ -101,8 +98,6 @@ internal class RecipesNavState : ViewModel() {
 @Composable
 fun RecipesTab(
     userId: String,                          // uid do usuário logado (identifica a conta)
-    sharedText: String?,                     // texto compartilhado de outro app (ou null)
-    onSharedTextConsumed: () -> Unit,
     onImmersiveChange: (Boolean) -> Unit,    // true = esconder a barra de abas (detalhe/formulário)
     onAddToList: (Recipe) -> Unit,
     onReplaceList: (Recipe) -> Unit,
@@ -124,15 +119,6 @@ fun RecipesTab(
 
     val nav: RecipesNavState = viewModel()
     var route by nav::route
-
-    // Texto compartilhado de outro app (Instagram, navegador, WhatsApp):
-    // vira um rascunho de receita já preenchido.
-    LaunchedEffect(sharedText) {
-        if (sharedText != null) {
-            route = RecipesRoute.Form(editing = null, prefill = parseRecipeText(sharedText))
-            onSharedTextConsumed()
-        }
-    }
 
     // Fora da grade, a barra de abas some (mais foco). Ao sair da aba, volta.
     LaunchedEffect(route) { onImmersiveChange(route !is RecipesRoute.Grid) }
@@ -160,7 +146,6 @@ fun RecipesTab(
             recipes = vm.recipes,
             onOpen = { route = RecipesRoute.Detail(it.id) },
             onNew = { route = RecipesRoute.Form(editing = null) },
-            onPaste = { route = RecipesRoute.Form(editing = null, openPaste = true) },
             onQuickAdd = onAddToList,
         )
 
@@ -186,8 +171,6 @@ fun RecipesTab(
 
         is RecipesRoute.Form -> RecipeFormScreen(
             initial = r.editing,
-            prefill = r.prefill,
-            openPaste = r.openPaste,
             onCancel = {
                 route = r.editing?.let { RecipesRoute.Detail(it.id) } ?: RecipesRoute.Grid
             },
@@ -213,7 +196,6 @@ internal fun RecipesGridScreen(
     recipes: List<Recipe>,
     onOpen: (Recipe) -> Unit,
     onNew: () -> Unit,
-    onPaste: () -> Unit,
     onQuickAdd: (Recipe) -> Unit,
 ) {
     // Texto digitado na busca (sobrevive a girar a tela).
@@ -229,7 +211,7 @@ internal fun RecipesGridScreen(
     val flavor = LocalFlavor.current
 
     if (recipes.isEmpty()) {
-        EmptyRecipes(onNew = onNew, onPaste = onPaste)
+        EmptyRecipes(onNew = onNew)
         return
     }
 
@@ -375,9 +357,9 @@ private fun recipeMeta(recipe: Recipe): String {
     return if (recipe.minutes > 0) "${formatDuration(recipe.minutes)} · $items" else items
 }
 
-// Primeiro acesso: convite para criar ou colar a primeira receita.
+// Primeiro acesso: convite para criar a primeira receita.
 @Composable
-private fun EmptyRecipes(onNew: () -> Unit, onPaste: () -> Unit) {
+private fun EmptyRecipes(onNew: () -> Unit) {
     val flavor = LocalFlavor.current
     Column(
         modifier = Modifier
@@ -389,7 +371,7 @@ private fun EmptyRecipes(onNew: () -> Unit, onPaste: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         BrandTitle(stringResource(R.string.recipes_title), fontSize = 44.sp)
-        EmptyArt("sua *receita*", R.drawable.empty_strawberry)
+        EmptyArt(stringResource(R.string.recipes_empty_art), R.drawable.empty_strawberry)
         BrandTitle(stringResource(R.string.recipes_empty_title), fontSize = 34.sp)
         Text(
             stringResource(R.string.recipes_empty_text),
@@ -398,9 +380,6 @@ private fun EmptyRecipes(onNew: () -> Unit, onPaste: () -> Unit) {
             fontWeight = FontWeight.SemiBold,
             color = flavor.secondary,
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            OutlinePill(stringResource(R.string.recipes_empty_paste), onPaste, Modifier.weight(1f), height = 52.dp)
-            FilledPill(stringResource(R.string.recipes_empty_create), onNew, Modifier.weight(1f), height = 52.dp)
-        }
+        FilledPill(stringResource(R.string.recipes_empty_create), onNew, Modifier.fillMaxWidth(), height = 52.dp)
     }
 }

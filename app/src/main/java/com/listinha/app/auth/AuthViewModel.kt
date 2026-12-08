@@ -1,5 +1,6 @@
 package com.listinha.app.auth
 
+import com.listinha.app.R
 import android.content.Context
 import android.util.Log
 import android.widget.Toast
@@ -62,7 +63,7 @@ class AuthViewModel : ViewModel() {
         private set
 
     // Mensagem de erro para mostrar ao usuário (ou null se está tudo bem).
-    var errorMessage by mutableStateOf<String?>(null)
+    var errorMessage by mutableStateOf<Int?>(null) // id do texto em strings.xml
         private set
 
     // "Ouvinte" do Firebase: sempre que o login/logout acontece, ele
@@ -117,16 +118,16 @@ class AuthViewModel : ViewModel() {
                     auth.signInWithCredential(firebaseCredential).await()
                     // O authListener acima já atualiza o currentUser.
                 } else {
-                    errorMessage = "Tipo de credencial inesperado."
+                    errorMessage = R.string.auth_error_credential
                 }
             } catch (e: GetCredentialCancellationException) {
                 // O usuário fechou a janela do Google. Não é erro: não avisa nada.
             } catch (e: NoCredentialException) {
                 // Não há nenhuma conta Google cadastrada neste aparelho.
-                errorMessage = "Nenhuma conta Google neste aparelho. Adicione uma em Configurações → Contas e tente de novo."
+                errorMessage = R.string.auth_error_no_account
                 Log.e("AuthViewModel", "Sem conta Google no dispositivo", e)
             } catch (e: Exception) {
-                errorMessage = "Não foi possível entrar. Tente novamente."
+                errorMessage = R.string.auth_error_sign_in
                 Log.e("AuthViewModel", "Falha no login com Google", e)
             } finally {
                 isLoading = false
@@ -160,7 +161,7 @@ class AuthViewModel : ViewModel() {
         viewModelScope.launch {
             val user = auth.currentUser
             if (user == null) {
-                errorMessage = "Você precisa estar logado para excluir a conta."
+                errorMessage = R.string.auth_error_need_login
                 return@launch
             }
             errorMessage = null
@@ -170,7 +171,7 @@ class AuthViewModel : ViewModel() {
                 user.reauthenticate(credential).await()
 
                 // Apagar leva alguns segundos: sem este aviso, parece que nada aconteceu.
-                Toast.makeText(context, "Excluindo sua conta...", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, R.string.auth_deleting, Toast.LENGTH_SHORT).show()
 
                 // 2) Apaga os dados do usuário.
                 repo.deleteAllUserData()
@@ -178,7 +179,7 @@ class AuthViewModel : ViewModel() {
                 // 3) Apaga a conta de login.
                 user.delete().await()
                 // Aparece na tela de login, para onde o app volta sozinho.
-                errorMessage = "Conta excluída. Seus dados foram apagados."
+                errorMessage = R.string.auth_deleted
 
                 // 4) Limpa a credencial salva (best-effort).
                 try {
@@ -190,13 +191,13 @@ class AuthViewModel : ViewModel() {
             } catch (e: GetCredentialCancellationException) {
                 // Usuário fechou o seletor de contas: cancelou a exclusão.
                 // Nada foi apagado, e a tela avisa para não restar dúvida.
-                errorMessage = "Exclusão cancelada. Nada foi apagado."
+                errorMessage = R.string.auth_delete_cancelled
             } catch (e: FirebaseAuthInvalidCredentialsException) {
                 // A conta confirmada não bate com a sessão aberta. Nada foi apagado.
                 Log.e("AuthViewModel", "Conta confirmada difere da sessão", e)
                 explicarContaDiferente(context, user)
             } catch (e: Exception) {
-                errorMessage = "Não foi possível excluir a conta. Tente novamente."
+                errorMessage = R.string.auth_error_delete
                 Log.e("AuthViewModel", "Falha ao excluir conta", e)
             }
         }
@@ -207,12 +208,12 @@ class AuthViewModel : ViewModel() {
     private suspend fun explicarContaDiferente(context: Context, user: FirebaseUser) {
         try {
             user.reload().await()
-            errorMessage = "Escolha a mesma conta Google com que você entrou no app."
+            errorMessage = R.string.auth_error_same_account
         } catch (e: FirebaseAuthInvalidUserException) {
             signOut(context)
-            errorMessage = "Esta conta já foi excluída. Entre de novo para continuar."
+            errorMessage = R.string.auth_error_already_deleted
         } catch (e: Exception) {
-            errorMessage = "Não foi possível excluir a conta. Tente novamente."
+            errorMessage = R.string.auth_error_delete
         }
     }
 

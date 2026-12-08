@@ -132,4 +132,4 @@ adb shell am start -n com.danyks.listinha/com.listinha.app.debug.PreviewActivity
 ```
 
 Telas: `boasvindas`, `lista`, `vazia`, `compra`, `receitas`, `semreceitas`,
-`detalhe`, `nova`, `colada`, `cozinhar`, `perfil`. Temas: `claro`, `escuro`.
+`detalhe`, `nova`, `cozinhar`, `perfil`. Temas: `claro`, `escuro`.

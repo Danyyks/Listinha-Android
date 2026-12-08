@@ -1,5 +1,6 @@
 package com.listinha.app.list
 
+import com.listinha.app.R
 import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -43,7 +44,7 @@ class ListViewModel : ViewModel() {
 
     // Mensagem de erro para a tela mostrar (ex: falhou ao salvar sem internet).
     // Null = está tudo bem. A tela mostra e depois chama clearError().
-    var errorMessage by mutableStateOf<String?>(null)
+    var errorMessage by mutableStateOf<Int?>(null) // id do texto em strings.xml
         private set
 
     // Guarda a "assinatura" atual da lista para podermos CANCELÁ-LA quando
@@ -58,7 +59,7 @@ class ListViewModel : ViewModel() {
             try {
                 block()
             } catch (e: Exception) {
-                errorMessage = "Não foi possível salvar. Verifique sua conexão e tente de novo."
+                errorMessage = R.string.error_save
                 Log.e("ListViewModel", "Erro ao falar com o banco", e)
             }
         }

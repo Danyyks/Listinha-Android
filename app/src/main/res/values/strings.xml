@@ -1,111 +1,232 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  strings.xml  —  todos os TEXTOS visíveis do app ficam aqui.
-  Vantagem: centraliza os textos (fácil revisar) e permite
-  traduzir o app para outros idiomas sem mexer no código.
-  Títulos da marca marcam a palavra em itálico entre asteriscos.
+  values/strings.xml  —  os TEXTOS do app em INGLÊS (o padrão).
+  É o que aparece em qualquer celular que não esteja em português;
+  o português fica em values-pt/strings.xml. Toda chave nova entra
+  nos DOIS arquivos. Títulos da marca marcam a palavra em itálico
+  entre asteriscos.
 -->
 <resources>
-    <string name="app_name">Listinha</string>
-    <string name="app_tagline">Sua lista de compras</string>
+    <string name="app_name" translatable="false">Listinha</string>
+    <string name="app_tagline">Your shopping list</string>
 
-    <!-- Nome que aparece no menu "Compartilhar" dos outros apps -->
-    <string name="share_target_label">Salvar receita</string>
+    <!-- Common -->
+    <string name="action_cancel">Cancel</string>
+    <string name="action_back">Back</string>
+    <string name="action_close">Close</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_save">Save</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_more">More options</string>
+    <string name="you_fallback">friend</string>
+    <string name="error_save">Couldn\'t save. Check your connection and try again.</string>
 
-    <!-- Comuns -->
-    <string name="action_cancel">Cancelar</string>
-    <string name="action_back">Voltar</string>
-    <string name="action_close">Fechar</string>
-    <string name="action_edit">Editar</string>
-    <string name="action_delete">Excluir</string>
-    <string name="action_save">Salvar</string>
-    <string name="action_more">Mais opções</string>
+    <!-- Language names (always written in their own language) -->
+    <string name="lang_pt" translatable="false">Português</string>
+    <string name="lang_en" translatable="false">English</string>
 
-    <!-- Aba Receitas: grade -->
-    <string name="recipes_title">Deu *vontade?*</string>
-    <string name="recipes_search">Buscar receita</string>
-    <string name="recipes_new">Nova receita</string>
-    <string name="recipes_none_found">Nenhuma receita encontrada.</string>
-    <string name="recipes_add_to_list">Adicionar ingredientes à lista</string>
-    <string name="recipes_empty_title">Seu caderno de *receitas*</string>
-    <string name="recipes_empty_text">Guarde suas receitas favoritas e mande os ingredientes pra lista num toque.</string>
-    <string name="recipes_empty_create">Criar receita</string>
-    <string name="recipes_empty_paste">Colar receita</string>
+    <!-- Tabs -->
+    <string name="tab_list">List</string>
+    <string name="tab_recipes">Recipes</string>
+    <string name="tab_profile">Profile</string>
+
+    <!-- Categories -->
+    <string name="cat_frutas">Fruit</string>
+    <string name="cat_verduras">Veggies</string>
+    <string name="cat_carnes">Meat</string>
+    <string name="cat_laticinios">Dairy</string>
+    <string name="cat_padaria">Bakery</string>
+    <string name="cat_mercearia">Pantry</string>
+    <string name="cat_congelados">Frozen</string>
+    <string name="cat_snacks">Snacks</string>
+    <string name="cat_doces">Sweets</string>
+    <string name="cat_saudaveis">Fitness</string>
+    <string name="cat_bebidas">Drinks</string>
+    <string name="cat_limpeza">Cleaning</string>
+    <string name="cat_higiene">Personal care</string>
+    <string name="cat_outros">Other</string>
+
+    <!-- Sign in -->
+    <string name="login_title">Craving it?\nNow it\'s a *list.*</string>
+    <string name="login_ticket_title">*Smash burger*</string>
+    <string name="login_ticket_1">Brioche bun</string>
+    <string name="login_ticket_2">Ground beef</string>
+    <string name="login_ticket_3">Cheddar</string>
+    <string name="login_ticket_4">Bacon</string>
+    <string name="login_google">Continue with Google</string>
+    <string name="login_safe">Signing in is quick and safe</string>
+    <string name="auth_error_credential">Unexpected credential type.</string>
+    <string name="auth_error_no_account">There\'s no Google account on this device. Add one in Settings → Accounts and try again.</string>
+    <string name="auth_error_sign_in">Couldn\'t sign in. Please try again.</string>
+    <string name="auth_error_need_login">You need to be signed in to delete your account.</string>
+    <string name="auth_deleting">Deleting your account...</string>
+    <string name="auth_deleted">Account deleted. Your data has been erased.</string>
+    <string name="auth_delete_cancelled">Deletion canceled. Nothing was erased.</string>
+    <string name="auth_error_delete">Couldn\'t delete your account. Please try again.</string>
+    <string name="auth_error_same_account">Choose the same Google account you signed in with.</string>
+    <string name="auth_error_already_deleted">This account was already deleted. Sign in again to continue.</string>
+
+    <!-- List tab -->
+    <string name="list_title">What to *buy*</string>
+    <string name="list_title_shopping">At the *store*</string>
+    <string name="list_shop">Shop</string>
+    <string name="list_finish">Done</string>
+    <string name="list_clear_bought">Clear checked</string>
+    <string name="list_new">New list</string>
+    <string name="list_clear_title">Clear the whole *list?*</string>
+    <string name="list_clear_text">This removes every item. It can\'t be undone.</string>
+    <string name="list_clear_confirm">Clear</string>
+    <string name="list_empty_art">your *list*</string>
+    <string name="list_empty_title">All *clear.*</string>
+    <string name="list_empty_text">Type your first item up there or send over the ingredients from a recipe.</string>
+    <string name="list_see_recipes">See recipes</string>
+    <string name="list_from_recipe_new">New list created from the recipe!</string>
+    <string name="list_from_recipe_added">Ingredients added to your list!</string>
+
+    <!-- Add and edit item -->
+    <string name="item_add_placeholder">Add item</string>
+    <string name="item_add_description">New item</string>
+    <string name="item_add_to_list">Add to list</string>
+    <string name="item_new_category">+ New</string>
+    <string name="item_category_name">Category name</string>
+    <string name="item_category_name_description">New category name</string>
+    <string name="item_category_create">Create category</string>
+    <string name="item_decrease">Decrease</string>
+    <string name="item_increase">Increase</string>
+    <string name="item_price">Price</string>
+    <string name="item_last_price">Last time: %s · use it</string>
+    <string name="item_edit_title">Edit *item*</string>
+    <string name="item_delete">Delete %s</string>
+    <plurals name="item_units">
+        <item quantity="one">%d unit</item>
+        <item quantity="other">%d units</item>
+    </plurals>
+
+    <!-- Total and budget -->
+    <string name="budget_total">Total</string>
+    <plurals name="budget_checked">
+        <item quantity="one">%1$d of %2$d item checked</item>
+        <item quantity="other">%1$d of %2$d items checked</item>
+    </plurals>
+    <string name="budget_set">Set a budget</string>
+    <string name="budget_over">Over by %s</string>
+    <string name="budget_left">Left: %s</string>
+    <string name="budget_of">of %s · </string>
+    <string name="budget_title">How much can you *spend?*</string>
+    <string name="budget_value">Budget amount</string>
+
+    <!-- Shopping mode -->
+    <string name="shopping_done_kicker">List complete, %s!</string>
+    <string name="shopping_done_title">Nailed the *shopping.*</string>
+    <string name="shopping_start">Let\'s go, %s! Next item:</string>
+    <plurals name="shopping_left">
+        <item quantity="one">%1$s, just %2$d item to go!</item>
+        <item quantity="other">%1$s, just %2$d items to go!</item>
+    </plurals>
+    <string name="shopping_progress">%1$d of %2$d bought</string>
+
+    <!-- Recipes tab: grid -->
+    <string name="recipes_title">Craving *something?*</string>
+    <string name="recipes_search">Search recipes</string>
+    <string name="recipes_new">New recipe</string>
+    <string name="recipes_none_found">No recipes found.</string>
+    <string name="recipes_add_to_list">Add ingredients to list</string>
+    <string name="recipes_empty_art">your *recipe*</string>
+    <string name="recipes_empty_title">Your recipe *notebook*</string>
+    <string name="recipes_empty_text">Save your favorite recipes and send the ingredients to your list in one tap.</string>
+    <string name="recipes_empty_create">Create recipe</string>
     <plurals name="recipe_items">
         <item quantity="one">%d item</item>
-        <item quantity="other">%d itens</item>
+        <item quantity="other">%d items</item>
     </plurals>
 
-    <!-- Detalhe -->
+    <!-- Detail -->
     <plurals name="detail_servings">
-        <item quantity="one">%d porção</item>
-        <item quantity="other">%d porções</item>
+        <item quantity="one">%d serving</item>
+        <item quantity="other">%d servings</item>
     </plurals>
-    <string name="detail_less_servings">Menos porções</string>
-    <string name="detail_more_servings">Mais porções</string>
+    <string name="detail_less_servings">Fewer servings</string>
+    <string name="detail_more_servings">More servings</string>
     <string name="detail_original">Original</string>
-    <string name="detail_ingredients">Ingredientes</string>
-    <string name="detail_tap_have">Toque no que já tem</string>
-    <string name="detail_steps">Modo de *preparo*</string>
-    <string name="detail_cook">Cozinhar</string>
-    <string name="detail_add_all">Adicionar à lista</string>
-    <string name="detail_add_some">Adicionar %d à lista</string>
-    <string name="detail_have_all">Você já tem tudo</string>
-    <string name="detail_replace_list">Substituir minha lista</string>
-    <string name="detail_replace_title">Substituir sua *lista?*</string>
-    <string name="detail_replace_text">Os itens da sua lista atual serão apagados e os ingredientes desta receita entram no lugar.</string>
-    <string name="detail_replace_confirm">Substituir</string>
-    <string name="detail_delete_title">Excluir *receita?*</string>
-    <string name="detail_delete_text">\"%s\" será removida. Essa ação não pode ser desfeita.</string>
-    <string name="detail_open_link_error">Não consegui abrir o link.</string>
+    <string name="detail_ingredients">Ingredients</string>
+    <string name="detail_tap_have">Tap what you already have</string>
+    <string name="detail_steps">How to *make it*</string>
+    <string name="detail_cook">Cook</string>
+    <string name="detail_add_all">Add to list</string>
+    <string name="detail_add_some">Add %d to list</string>
+    <string name="detail_have_all">You already have everything</string>
+    <string name="detail_replace_list">Replace my list</string>
+    <string name="detail_replace_title">Replace your *list?*</string>
+    <string name="detail_replace_text">The items on your current list will be cleared and this recipe\'s ingredients will take their place.</string>
+    <string name="detail_replace_confirm">Replace</string>
+    <string name="detail_delete_title">Delete *recipe?*</string>
+    <string name="detail_delete_text">\"%s\" will be removed. This can\'t be undone.</string>
+    <string name="detail_open_link_error">Couldn\'t open the link.</string>
 
-    <!-- Formulário -->
-    <string name="form_new">Nova *receita*</string>
-    <string name="form_edit">Editar *receita*</string>
-    <string name="form_paste_title">Copiou uma *receita?*</string>
-    <string name="form_paste_text">Cole e a gente organiza tudo.</string>
-    <string name="form_paste_button">Colar</string>
-    <string name="form_photo">Foto</string>
-    <string name="form_photo_remove">Remover foto</string>
-    <string name="form_photo_error">Não consegui carregar a foto.</string>
-    <string name="form_name">Nome</string>
-    <string name="form_name_hint">Ex: Strogonoff de frango</string>
-    <string name="form_time">Tempo</string>
-    <string name="form_minutes_suffix">min</string>
-    <string name="form_servings">Porções</string>
-    <string name="form_ingredients">Ingredientes</string>
-    <string name="form_one_per_line">Um por linha</string>
-    <string name="form_ingredients_hint">500 g de peito de frango\n1 lata de creme de leite\nSal a gosto</string>
-    <string name="form_review">Revisar</string>
-    <string name="form_steps">Modo de preparo</string>
-    <string name="form_step_per_line">Um passo por linha</string>
-    <string name="form_steps_hint">Corte o frango em cubos.\nRefogue com cebola e alho.</string>
-    <string name="form_link">Link da receita (opcional)</string>
-    <string name="form_need_name">Dê um nome à receita.</string>
-    <string name="form_review_title">Revisar *categorias*</string>
-    <string name="form_review_text">Toque na categoria para trocar. É assim que os itens vão aparecer na sua lista.</string>
-    <string name="form_review_done">Pronto</string>
+    <!-- Form -->
+    <string name="form_new">New *recipe*</string>
+    <string name="form_edit">Edit *recipe*</string>
+    <string name="form_photo">Photo</string>
+    <string name="form_photo_remove">Remove photo</string>
+    <string name="form_photo_error">Couldn\'t load the photo.</string>
+    <string name="form_name">Name</string>
+    <string name="form_name_hint">E.g. Chicken stroganoff</string>
+    <string name="form_time">Minutes</string>
+    <string name="form_servings">Servings</string>
+    <string name="form_ingredients">Ingredients</string>
+    <string name="form_one_per_line">One per line</string>
+    <string name="form_ingredients_hint">1 lb chicken breast\n1 cup heavy cream\nSalt to taste</string>
+    <string name="form_review">Review</string>
+    <string name="form_steps">Instructions</string>
+    <string name="form_step_per_line">One step per line</string>
+    <string name="form_steps_hint">Cut the chicken into cubes.\nSauté with onion and garlic.</string>
+    <string name="form_link">Recipe link (optional)</string>
+    <string name="form_need_name">Give the recipe a name.</string>
+    <string name="form_review_title">Review *categories*</string>
+    <string name="form_review_text">Tap a category to change it. This is how the items will show up on your list.</string>
+    <string name="form_review_done">Done</string>
 
-    <!-- Colar receita -->
-    <string name="paste_title">Cola *aqui.*</string>
-    <string name="paste_text">Cole o texto com nome, ingredientes e modo de preparo. A gente separa tudo.</string>
-    <string name="paste_field">Texto da receita</string>
-    <string name="paste_organize">Organizar</string>
-    <string name="paste_done">Pronto! Confira e salve.</string>
-    <string name="paste_nothing">Não encontrei uma receita nesse texto.</string>
-
-    <!-- Modo cozinhar -->
-    <string name="cook_exit">Sair do modo cozinhar</string>
-    <string name="cook_progress">%1$d de %2$d</string>
-    <string name="cook_prepare">Separe os *ingredientes*</string>
-    <string name="cook_step">Passo %d</string>
-    <string name="cook_screen_on">Tela sempre acesa</string>
-    <string name="cook_previous">Anterior</string>
-    <string name="cook_next">Próximo</string>
-    <string name="cook_finish">Concluir</string>
+    <!-- Cooking mode -->
+    <string name="cook_exit">Exit cooking mode</string>
+    <string name="cook_progress">%1$d of %2$d</string>
+    <string name="cook_prepare">Get your *ingredients* ready</string>
+    <string name="cook_step">Step %d</string>
+    <string name="cook_screen_on">Screen stays on</string>
+    <string name="cook_previous">Previous</string>
+    <string name="cook_next">Next</string>
+    <string name="cook_finish">Finish</string>
     <string name="cook_start_timer">Timer %s</string>
-    <string name="cook_pause_timer">Pausar timer</string>
-    <string name="cook_resume_timer">Continuar timer</string>
-    <string name="cook_cancel_timer">Cancelar timer</string>
-    <string name="cook_timer_done">Tempo esgotado!</string>
+    <string name="cook_pause_timer">Pause timer</string>
+    <string name="cook_resume_timer">Resume timer</string>
+    <string name="cook_cancel_timer">Cancel timer</string>
+    <string name="cook_timer_done">Time\'s up!</string>
+
+    <!-- Profile -->
+    <string name="profile_photo">Profile photo</string>
+    <string name="profile_greeting">%1$s, *%2$s.*</string>
+    <string name="greeting_morning">Good morning</string>
+    <string name="greeting_afternoon">Good afternoon</string>
+    <string name="greeting_evening">Good evening</string>
+    <string name="profile_items_on_list">items on your list</string>
+    <string name="profile_budget">budget</string>
+    <string name="profile_appearance">Appearance</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_auto">Auto</string>
+    <string name="profile_language">Language</string>
+    <string name="profile_clear_history">Clear price history</string>
+    <string name="profile_rate">Rate Listinha</string>
+    <string name="profile_share">Share the app</string>
+    <string name="profile_sign_out">Sign out</string>
+    <string name="profile_delete_account">Delete account</string>
+    <string name="profile_version">Listinha v%s</string>
+    <string name="clear_history_title">Clear *history?*</string>
+    <string name="clear_history_text">Price suggestions will be forgotten. This can\'t be undone.</string>
+    <string name="clear_history_confirm">Clear</string>
+    <string name="delete_account_title">Delete your *account?*</string>
+    <string name="delete_account_text">This permanently erases your account, list, recipes, budget and history.\n\nOn the next screen, Google will ask you to tap your account. It\'s just to confirm it\'s you.</string>
+    <string name="delete_account_confirm">Continue</string>
+    <string name="share_app_text">Get Listinha, the app that keeps your grocery shopping organized! %s</string>
+    <string name="share_app_chooser">Share Listinha</string>
 </resources>

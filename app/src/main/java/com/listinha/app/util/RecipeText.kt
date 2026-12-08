@@ -1,6 +1,5 @@
 package com.listinha.app.util
 
-import com.listinha.app.data.Recipe
 import com.listinha.app.data.RecipeIngredient
 import java.text.Normalizer
 
@@ -10,8 +9,6 @@ import java.text.Normalizer
 //  É o que deixa salvar receita sem esforço:
 //   • "500 g de peito de frango"  -> qtd "500 g", nome "Peito de frango"
 //   • adivinha a categoria (frango -> Carnes) e o ícone (bolo -> bolo)
-//   • lê uma receita inteira colada (blog, WhatsApp, Instagram) e
-//     separa nome, ingredientes, passos, porções, tempo e link.
 //  Tudo por regras simples, sem IA (grátis e funciona offline).
 //  Entende português e o básico de inglês (para a versão em inglês).
 // ============================================================
@@ -81,7 +78,6 @@ internal fun stripEmoji(text: String): String {
     }
     return out.toString()
 }
-private val url = Regex("""https?://\S+""")
 
 // Minúsculas e sem acento: "Feijão" -> "feijao". Base de toda comparação.
 internal fun normalize(s: String): String =
@@ -204,115 +200,6 @@ fun parseSteps(text: String): List<String> =
         .map { it.capitalizeFirst() }
 
 fun stepsToText(steps: List<String>): String = steps.joinToString("\n")
-
-// ------------------------------------------------------------
-//  Receita inteira colada (blog, WhatsApp, legenda do Instagram)
-// ------------------------------------------------------------
-
-private val ingredientsHeader = Regex(
-    """^(ingredientes?|lista de ingredientes|voce vai precisar|ingredients?|what you.?ll need|you will need)\b.*""",
-)
-private val stepsHeader = Regex(
-    """^(modo de preparo|modo de fazer|preparo|como fazer|preparacao|instrucoes|passo a passo|method|directions|instructions|preparation|steps|how to make)\b.*""",
-)
-private val servingsLine = Regex("""(rende|rendimento|serve|porcoes|porcao|serves|servings|yield)\D{0,15}(\d+)""")
-private val timeLine = Regex("""(tempo|pronto em|total|time|ready in)\D{0,25}(\d+)\s*(min|h|hora|hour)""")
-
-// Lê o texto colado e devolve uma receita "rascunho" (sem id).
-fun parseRecipeText(text: String): Recipe {
-    val sourceUrl = url.find(text)?.value?.trimEnd('.', ',', ')') ?: ""
-
-    // Linhas limpas: sem link, sem emoji, sem hashtags soltas.
-    val lines = text.replace(url, "").lines()
-        .map { tidy(stripEmoji(it)) }
-        .filter { it.isNotEmpty() && !it.startsWith("#") }
-
-    var name = ""
-    var servings = 1
-    var minutes = 0
-    val ingredientLines = mutableListOf<String>()
-    val stepLines = mutableListOf<String>()
-    val looseLines = mutableListOf<String>() // linhas antes de qualquer título
-
-    // 0 = antes dos títulos, 1 = dentro de "Ingredientes", 2 = dentro de "Modo de preparo"
-    var section = 0
-    var sawHeader = false
-
-    for (line in lines) {
-        val n = normalize(line).trim(':', '.', ' ')
-        val short = line.length <= 40
-
-        // Títulos de seção.
-        if (short && ingredientsHeader.matches(n)) { section = 1; sawHeader = true; continue }
-        if (short && stepsHeader.matches(n)) { section = 2; sawHeader = true; continue }
-
-        // Rendimento e tempo (linhas curtas tipo "Rende 4 porções", "Tempo: 40 min").
-        if (line.length <= 50) {
-            val s = servingsLine.find(n)
-            if (s != null) {
-                servings = s.groupValues[2].toIntOrNull()?.coerceIn(1, 99) ?: servings
-                continue
-            }
-            val t = timeLine.find(n)
-            if (t != null) {
-                val v = t.groupValues[2].toIntOrNull() ?: 0
-                minutes = if (t.groupValues[3].startsWith("h")) v * 60 else v
-                continue
-            }
-        }
-
-        // Subtítulos dentro de uma seção ("Massa:", "Cobertura:") são pulados.
-        if (section != 0 && line.endsWith(":") && line.length <= 30 && !line.any { it.isDigit() }) continue
-
-        when (section) {
-            1 -> ingredientLines += line
-            2 -> stepLines += line
-            // A 1ª linha (curta e sem quantidade na frente) é o nome do prato.
-            else -> if (name.isEmpty() && looseLines.isEmpty() && line.length <= 60 && !startsWithQuantity(line)) {
-                name = line.trimEnd(':', '.', '!')
-            } else {
-                looseLines += line
-            }
-        }
-    }
-
-    // Sem títulos: decide linha a linha (curta/com número = ingrediente; frase = passo).
-    if (!sawHeader) {
-        for (line in looseLines) {
-            if (looksLikeIngredient(line)) ingredientLines += line else stepLines += line
-        }
-    }
-
-    val ingredients = ingredientLines.mapNotNull { parseIngredientLine(it) }
-    val steps = parseSteps(stepLines.joinToString("\n"))
-    return Recipe(
-        name = name,
-        servings = servings,
-        minutes = minutes,
-        iconIndex = guessIconIndex(name),
-        ingredients = ingredients,
-        steps = steps,
-        sourceUrl = sourceUrl,
-    )
-}
-
-// Uma linha "parece" ingrediente? (começa com número, termina em "a gosto"
-// ou é curtinha e sem ponto final, tipo "Sal" ou "Cebola picada").
-private val quantityStart = Regex("""^($NUM|$WORD_NUM\s+$UNIT$END)""", RegexOption.IGNORE_CASE)
-
-private fun startsWithQuantity(line: String): Boolean =
-    quantityStart.containsMatchIn(line.replace(bullet, "").trim())
-
-private fun looksLikeIngredient(line: String): Boolean {
-    val clean = line.replace(bullet, "").trim()
-    if (quantityStart.containsMatchIn(clean)) {
-        // "1. Bata os ovos..." é passo numerado, não ingrediente.
-        return !Regex("""^\d+\s*[.)º°]\s""").containsMatchIn(clean)
-    }
-    if (toTasteEnd.containsMatchIn(clean)) return true
-    val words = clean.split(" ").size
-    return clean.length <= 35 && words <= 5 && !clean.endsWith(".")
-}
 
 // ------------------------------------------------------------
 //  Adivinhar categoria e ícone

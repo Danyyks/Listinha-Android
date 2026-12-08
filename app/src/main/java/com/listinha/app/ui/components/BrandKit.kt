@@ -1,5 +1,7 @@
 package com.listinha.app.ui.components
 
+import androidx.compose.ui.res.stringResource
+import com.listinha.app.R
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
@@ -532,7 +534,7 @@ fun BrandAlert(
         },
         dismissButton = {
             TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Cancelar", fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, color = paper.ink)
+                Text(stringResource(R.string.action_cancel), fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, color = paper.ink)
             }
         },
     )

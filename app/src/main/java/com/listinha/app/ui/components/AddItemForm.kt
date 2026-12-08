@@ -1,5 +1,9 @@
 package com.listinha.app.ui.components
 
+import com.listinha.app.util.moneyToInput
+import com.listinha.app.util.parseMoney
+import com.listinha.app.util.currencySymbol
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -77,7 +81,7 @@ fun AddItemForm(
     fun enviar() {
         val nome = name.trim()
         if (nome.isEmpty()) return
-        val price = priceText.replace(",", ".").toDoubleOrNull() ?: 0.0
+        val price = parseMoney(priceText) ?: 0.0
         onAddItem(nome, category, price, quantity.toDouble())
         name = ""
         priceText = ""
@@ -90,8 +94,8 @@ fun AddItemForm(
             BrandField(
                 value = name,
                 onValueChange = { name = it },
-                placeholder = "Adicionar item",
-                description = "Novo item",
+                placeholder = stringResource(R.string.item_add_placeholder),
+                description = stringResource(R.string.item_add_description),
                 modifier = Modifier.weight(1f),
                 shadow = true,
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
@@ -99,7 +103,7 @@ fun AddItemForm(
             )
             RoundIconButton(
                 icon = R.drawable.ic_add,
-                description = "Adicionar à lista",
+                description = stringResource(R.string.item_add_to_list),
                 onClick = { enviar() },
                 size = 56.dp,
                 enabled = name.isNotBlank(),
@@ -117,12 +121,12 @@ fun AddItemForm(
                 contentPadding = PaddingValues(vertical = 2.dp),
             ) {
                 items(CATEGORIES) { cat ->
-                    CategoryChip(cat.label, categoryColor(cat.key), selected = category == cat.key) { category = cat.key }
+                    CategoryChip(stringResource(cat.label), categoryColor(cat.key), selected = category == cat.key) { category = cat.key }
                 }
                 items(allCustoms) { key ->
                     CategoryChip(key, categoryColor(key), selected = category == key) { category = key }
                 }
-                item { CategoryChip("+ Nova", null, selected = false) { showNewCategory = true } }
+                item { CategoryChip(stringResource(R.string.item_new_category), null, selected = false) { showNewCategory = true } }
             }
 
             if (showNewCategory) {
@@ -130,15 +134,15 @@ fun AddItemForm(
                     BrandField(
                         value = newCategoryText,
                         onValueChange = { newCategoryText = it },
-                        placeholder = "Nome da categoria",
-                        description = "Nome da nova categoria",
+                        placeholder = stringResource(R.string.item_category_name),
+                        description = stringResource(R.string.item_category_name_description),
                         modifier = Modifier.weight(1f),
                         height = 48.dp,
                         fontSize = 16.sp,
                     )
                     RoundIconButton(
                         icon = R.drawable.ic_add,
-                        description = "Criar categoria",
+                        description = stringResource(R.string.item_category_create),
                         size = 48.dp,
                         iconSize = 20.dp,
                         onClick = {
@@ -164,7 +168,7 @@ fun AddItemForm(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     IconButton(onClick = { if (quantity > 1) quantity-- }, modifier = Modifier.size(48.dp)) {
-                        Icon(painterResource(R.drawable.ic_remove), contentDescription = "Diminuir", tint = paper.ink, modifier = Modifier.size(18.dp))
+                        Icon(painterResource(R.drawable.ic_remove), contentDescription = stringResource(R.string.item_decrease), tint = paper.ink, modifier = Modifier.size(18.dp))
                     }
                     Text(
                         "$quantity",
@@ -175,18 +179,18 @@ fun AddItemForm(
                         color = paper.ink,
                     )
                     IconButton(onClick = { quantity++ }, modifier = Modifier.size(48.dp)) {
-                        Icon(painterResource(R.drawable.ic_add), contentDescription = "Aumentar", tint = paper.ink, modifier = Modifier.size(18.dp))
+                        Icon(painterResource(R.drawable.ic_add), contentDescription = stringResource(R.string.item_increase), tint = paper.ink, modifier = Modifier.size(18.dp))
                     }
                 }
                 BrandField(
                     value = priceText,
                     onValueChange = { priceText = it },
-                    placeholder = "Preço",
-                    description = "Preço",
+                    placeholder = stringResource(R.string.item_price),
+                    description = stringResource(R.string.item_price),
                     modifier = Modifier.weight(1f),
                     height = 48.dp,
                     fontSize = 16.sp,
-                    prefix = "R$",
+                    prefix = currencySymbol(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { enviar() }),
                 )
@@ -200,13 +204,13 @@ fun AddItemForm(
                     modifier = Modifier
                         .heightIn(min = 48.dp)
                         .clickable {
-                            priceText = if (suggested % 1.0 == 0.0) suggested.toInt().toString() else suggested.toString()
+                            priceText = moneyToInput(suggested)
                         }
                         .padding(horizontal = 4.dp),
                     contentAlignment = Alignment.CenterStart,
                 ) {
                     Text(
-                        "Última vez: ${formatCurrency(suggested)} · usar",
+                        stringResource(R.string.item_last_price, formatCurrency(suggested)),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.ExtraBold,
                         color = flavor.text,

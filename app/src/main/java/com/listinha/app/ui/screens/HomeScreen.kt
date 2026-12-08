@@ -1,5 +1,6 @@
 package com.listinha.app.ui.screens
 
+import androidx.compose.ui.res.stringResource
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -63,8 +64,6 @@ fun HomeScreen(
     onThemeModeChange: (String) -> Unit,   // muda o tema visual (lá em cima, no app)
     onSignOut: () -> Unit,
     onDeleteAccount: () -> Unit,
-    sharedText: String? = null,            // texto compartilhado de outro app (vira receita)
-    onSharedTextConsumed: () -> Unit = {},
 ) {
     // Um único ListViewModel serve às duas abas (lista e histórico/perfil).
     val listViewModel: ListViewModel = viewModel()
@@ -93,7 +92,6 @@ fun HomeScreen(
     var recipesImmersive by rememberSaveable { mutableStateOf(false) }
 
     // Chegou texto de outro app ("Compartilhar -> Listinha"): vai pra aba Receitas.
-    LaunchedEffect(sharedText) { if (sharedText != null) tab = 1 }
 
     // A mágica "receita -> lista": joga os ingredientes na lista de compras,
     // cada um já na sua categoria. replace = true apaga a lista antes
@@ -109,7 +107,7 @@ fun HomeScreen(
         listViewModel.addItemsFromRecipe(itens, replace)
         Toast.makeText(
             context,
-            if (replace) "Nova lista criada com a receita!" else "Ingredientes adicionados à lista!",
+            if (replace) R.string.list_from_recipe_new else R.string.list_from_recipe_added,
             Toast.LENGTH_SHORT,
         ).show()
         tab = 0 // leva pra aba Lista pra ver o resultado
@@ -148,8 +146,6 @@ fun HomeScreen(
 
                 1 -> RecipesTab(
                     userId = userId,
-                    sharedText = sharedText,
-                    onSharedTextConsumed = onSharedTextConsumed,
                     onImmersiveChange = { recipesImmersive = it },
                     onAddToList = { sendRecipeToList(it, replace = false) },
                     onReplaceList = { sendRecipeToList(it, replace = true) },
@@ -197,9 +193,9 @@ internal fun TabBar(selected: Int, onSelect: (Int) -> Unit) {
             horizontalArrangement = Arrangement.SpaceAround,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            TabItem("Lista", R.drawable.ic_list, selected == 0, Modifier.weight(1f)) { onSelect(0) }
-            TabItem("Receitas", R.drawable.ic_recipes, selected == 1, Modifier.weight(1f)) { onSelect(1) }
-            TabItem("Perfil", R.drawable.ic_person, selected == 2, Modifier.weight(1f)) { onSelect(2) }
+            TabItem(stringResource(R.string.tab_list), R.drawable.ic_list, selected == 0, Modifier.weight(1f)) { onSelect(0) }
+            TabItem(stringResource(R.string.tab_recipes), R.drawable.ic_recipes, selected == 1, Modifier.weight(1f)) { onSelect(1) }
+            TabItem(stringResource(R.string.tab_profile), R.drawable.ic_person, selected == 2, Modifier.weight(1f)) { onSelect(2) }
         }
     }
 }

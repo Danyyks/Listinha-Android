@@ -23,8 +23,10 @@ class ItemCategoryTest {
     @Test fun `chaves de categoria sao unicas`() =
         assertEquals(CATEGORIES.size, CATEGORIES.map { it.key }.toSet().size)
 
-    @Test fun `categoria conhecida devolve rotulo`() = assertEquals("Laticínios", categoryLabel("laticinios"))
-    @Test fun `categoria personalizada usa a propria chave como rotulo`() = assertEquals("pet", categoryLabel("pet"))
+    // O rótulo é traduzido (strings.xml); o texto em si é conferido no StringsParityTest.
+    @Test fun `categoria conhecida aponta para o texto traduzido`() =
+        assertEquals(com.listinha.app.R.string.cat_laticinios, categoryByKey("laticinios")?.label)
+    @Test fun `categoria personalizada nao tem texto traduzido`() = assertNull(categoryByKey("pet"))
     @Test fun `categoria inexistente nao achada devolve null`() = assertNull(categoryByKey("xyz"))
     @Test fun `categoria conhecida e achada`() = assertNotNull(categoryByKey("frutas"))
 

@@ -60,7 +60,6 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
@@ -91,7 +90,6 @@ import com.listinha.app.util.guessIconIndex
 import com.listinha.app.util.ingredientsToText
 import com.listinha.app.util.normalize
 import com.listinha.app.util.parseIngredients
-import com.listinha.app.util.parseRecipeText
 import com.listinha.app.util.parseSteps
 import com.listinha.app.util.stepsToText
 import kotlinx.coroutines.launch
@@ -100,7 +98,6 @@ import kotlinx.coroutines.launch
 //  RecipeFormScreen.kt  ===  criar / editar uma receita
 // ------------------------------------------------------------
 //  Feito para salvar SEM ESFORÇO:
-//   • "Colar": cola a receita inteira e o app separa tudo;
 //   • ingredientes num campo só (um por linha) — a quantidade e a
 //     CATEGORIA são descobertas sozinhas ("Revisar" para corrigir);
 //   • modo de preparo também num campo só (um passo por linha);
@@ -112,16 +109,15 @@ import kotlinx.coroutines.launch
 @Composable
 fun RecipeFormScreen(
     initial: Recipe?,          // null = nova receita; senão = editando
-    prefill: Recipe?,          // rascunho vindo de texto compartilhado (ou null)
-    openPaste: Boolean,        // já abrir a caixa "Colar receita"
     onCancel: () -> Unit,
     onSave: (Recipe) -> Unit,
+    draft: Recipe? = null,     // receita nova já preenchida (só a vitrine dos prints usa)
 ) {
     val context = LocalContext.current
     val isNew = initial == null
-    val base = initial ?: prefill
+    val base = initial ?: draft
 
-    // --- Estado do formulário (começa vazio, com a receita ou com o rascunho) ---
+    // --- Estado do formulário (começa vazio ou com a receita sendo editada) ---
     var name by rememberSaveable { mutableStateOf(base?.name ?: "") }
     var minutes by rememberSaveable { mutableStateOf(base?.minutes?.takeIf { it > 0 }?.toString() ?: "") }
     var servings by rememberSaveable { mutableStateOf(base?.servings?.takeIf { base.id.isNotBlank() || it > 1 }?.toString() ?: "") }
@@ -140,7 +136,6 @@ fun RecipeFormScreen(
         }
     }
 
-    var showPaste by rememberSaveable { mutableStateOf(openPaste) }
     var showReview by remember { mutableStateOf(false) }
 
     // Os ingredientes como o app está entendendo AGORA (com as correções).
@@ -216,12 +211,6 @@ fun RecipeFormScreen(
         ) {
             Spacer(Modifier.height(8.dp))
 
-            // --- "Copiou uma receita? Colar" (só na receita nova) ---
-            if (isNew) {
-                PasteCard(onClick = { showPaste = true })
-                Spacer(Modifier.height(16.dp))
-            }
-
             // --- Foto + nome + tempo + porções ---
             Row(verticalAlignment = Alignment.Top) {
                 PhotoBox(
@@ -245,7 +234,6 @@ fun RecipeFormScreen(
                             value = minutes,
                             onValueChange = { v -> minutes = v.filter(Char::isDigit).take(4) },
                             label = stringResource(R.string.form_time),
-                            suffix = stringResource(R.string.form_minutes_suffix),
                             singleLine = true,
                             keyboardType = KeyboardType.Number,
                             modifier = campo,
@@ -317,74 +305,12 @@ fun RecipeFormScreen(
         }
     }
 
-    // Caixa "Colar receita": lê a área de transferência e organiza.
-    if (showPaste) {
-        PasteDialog(
-            onDismiss = { showPaste = false },
-            onOrganize = { text ->
-                val draft = parseRecipeText(text)
-                if (draft.name.isBlank() && draft.ingredients.isEmpty() && draft.steps.isEmpty()) {
-                    Toast.makeText(context, R.string.paste_nothing, Toast.LENGTH_SHORT).show()
-                } else {
-                    if (draft.name.isNotBlank()) name = draft.name
-                    if (draft.ingredients.isNotEmpty()) ingredientsText = ingredientsToText(draft.ingredients)
-                    if (draft.steps.isNotEmpty()) stepsText = stepsToText(draft.steps)
-                    if (draft.minutes > 0) minutes = draft.minutes.toString()
-                    if (draft.servings > 1) servings = draft.servings.toString()
-                    if (draft.sourceUrl.isNotBlank()) sourceUrl = draft.sourceUrl
-                    showPaste = false
-                    Toast.makeText(context, R.string.paste_done, Toast.LENGTH_SHORT).show()
-                }
-            },
-        )
-    }
-
     // Caixa "Revisar categorias".
     if (showReview) {
         ReviewCategoriesDialog(
             ingredients = parsed,
             onChange = { ing, category -> overrides[normalize(ing.name)] = category },
             onDismiss = { showReview = false },
-        )
-    }
-}
-
-// Cartão inclinado "Copiou uma receita? Cole e a gente organiza tudo. [Colar]".
-@Composable
-private fun PasteCard(onClick: () -> Unit) {
-    val flavor = LocalFlavor.current
-    val paper = LocalPaper.current
-    val forma = RoundedCornerShape(30.dp)
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 2.dp, vertical = 6.dp)
-            .rotate(-1.5f)
-            .shadow(14.dp, forma, ambientColor = paper.shadow, spotColor = paper.shadow)
-            .clip(forma)
-            .background(flavor.title)
-            .clickable(onClick = onClick)
-            .padding(20.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            BrandTitle(stringResource(R.string.form_paste_title), fontSize = 27.sp, color = flavor.bg)
-            Text(
-                stringResource(R.string.form_paste_text),
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Bold,
-                color = flavor.bg,
-            )
-        }
-        Spacer(Modifier.width(14.dp))
-        FilledPill(
-            text = stringResource(R.string.form_paste_button),
-            onClick = onClick,
-            icon = R.drawable.ic_clipboard,
-            height = 50.dp,
-            container = paper.paper,
-            contentColor = paper.ink,
-            fontSize = 16.sp,
         )
     }
 }
@@ -459,7 +385,6 @@ private fun FormField(
     modifier: Modifier = Modifier,
     label: String? = null,
     placeholder: String? = null,
-    suffix: String? = null,
     singleLine: Boolean = false,
     minLines: Int = 1,
     keyboardType: KeyboardType = KeyboardType.Text,
@@ -470,7 +395,6 @@ private fun FormField(
         onValueChange = onValueChange,
         label = label?.let { { Text(it, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1) } },
         placeholder = placeholder?.let { { Text(it, lineHeight = 24.sp) } },
-        suffix = suffix?.let { { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant) } },
         singleLine = singleLine,
         minLines = minLines,
         shape = RoundedCornerShape(18.dp),
@@ -547,66 +471,6 @@ private fun CategorySummary(ingredients: List<RecipeIngredient>, onReview: () ->
     }
 }
 
-// Folha "Cola aqui": já vem com o que estiver copiado no celular.
-@Composable
-private fun PasteDialog(onDismiss: () -> Unit, onOrganize: (String) -> Unit) {
-    val clipboard = LocalClipboardManager.current
-    val paper = LocalPaper.current
-    val flavor = LocalFlavor.current
-    var text by remember { mutableStateOf(clipboard.getText()?.text ?: "") }
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = paper.paper,
-        shape = RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp),
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .imePadding()
-                .padding(start = 22.dp, end = 22.dp, bottom = 26.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            BrandTitle(stringResource(R.string.paste_title), fontSize = 32.sp, color = paper.ink)
-            Text(
-                stringResource(R.string.paste_text),
-                fontSize = 15.sp,
-                lineHeight = 22.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = paper.muted,
-            )
-            TextField(
-                value = text,
-                onValueChange = { text = it },
-                placeholder = { Text(stringResource(R.string.paste_field)) },
-                minLines = 8,
-                maxLines = 10,
-                shape = RoundedCornerShape(20.dp),
-                colors = TextFieldDefaults.colors(
-                    focusedContainerColor = paper.field,
-                    unfocusedContainerColor = paper.field,
-                    focusedIndicatorColor = Color.Transparent,
-                    unfocusedIndicatorColor = Color.Transparent,
-                ),
-                modifier = Modifier.fillMaxWidth(),
-            )
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                OutlinePill(stringResource(R.string.action_cancel), onDismiss, Modifier.weight(1f), height = 54.dp, color = paper.ink, borderColor = paper.line, fontSize = 16.sp)
-                FilledPill(
-                    text = stringResource(R.string.paste_organize),
-                    onClick = { onOrganize(text) },
-                    enabled = text.isNotBlank(),
-                    height = 54.dp,
-                    container = flavor.titleOnPaper,
-                    contentColor = MaterialTheme.colorScheme.onPrimary,
-                    fontSize = 16.sp,
-                    modifier = Modifier.weight(1.4f),
-                )
-            }
-        }
-    }
-}
-
 // Caixa "Categorias": cada ingrediente com a categoria que o app escolheu
 // (tocar na categoria abre a lista para trocar).
 @Composable
@@ -677,7 +541,7 @@ private fun CategoryPicker(selected: String, onSelect: (String) -> Unit) {
             CATEGORIES.forEach { cat ->
                 DropdownMenuItem(
                     leadingIcon = { Box(Modifier.size(10.dp).clip(CircleShape).background(cat.color)) },
-                    text = { Text(cat.label) },
+                    text = { Text(stringResource(cat.label)) },
                     onClick = {
                         onSelect(cat.key)
                         expanded = false

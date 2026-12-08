@@ -1,5 +1,12 @@
 package com.listinha.app.ui.components
 
+import com.listinha.app.util.zeroMoneyHint
+import com.listinha.app.util.moneyToInput
+import com.listinha.app.util.parseMoney
+import com.listinha.app.util.currencySymbol
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import com.listinha.app.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -73,9 +80,9 @@ fun BudgetSummary(
             verticalAlignment = Alignment.Bottom,
         ) {
             Column(Modifier.weight(1f)) {
-                SectionLabel("Total")
+                SectionLabel(stringResource(R.string.budget_total))
                 Text(
-                    "$boughtCount de $itemCount ${if (itemCount == 1) "item marcado" else "itens marcados"}",
+                    pluralStringResource(R.plurals.budget_checked, itemCount, boughtCount, itemCount),
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = paper.muted,
@@ -105,7 +112,7 @@ fun BudgetSummary(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    "Definir orçamento",
+                    stringResource(R.string.budget_set),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.ExtraBold,
                     color = flavor.titleOnPaper,
@@ -136,7 +143,7 @@ fun BudgetSummary(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    if (overBudget) "Passou em ${formatCurrency(total - budget)}" else "Restante: ${formatCurrency(budget - total)}",
+                    if (overBudget) stringResource(R.string.budget_over, formatCurrency(total - budget)) else stringResource(R.string.budget_left, formatCurrency(budget - total)),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.ExtraBold,
                     color = corOrcamento,
@@ -147,14 +154,14 @@ fun BudgetSummary(
                         .heightIn(min = 48.dp)
                         .clickable {
                             // Preenche com o valor atual, sem ",0" quando é inteiro.
-                            budgetText = if (budget % 1.0 == 0.0) budget.toInt().toString() else budget.toString()
+                            budgetText = moneyToInput(budget)
                             showSheet = true
                         },
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("de ${formatCurrency(budget)} · ", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = paper.muted)
+                    Text(stringResource(R.string.budget_of, formatCurrency(budget)), fontSize = 14.sp, fontWeight = FontWeight.Bold, color = paper.muted)
                     Text(
-                        "Editar",
+                        stringResource(R.string.action_edit),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
                         color = flavor.titleOnPaper,
@@ -174,7 +181,7 @@ fun BudgetSummary(
             onDismiss = { showSheet = false },
             onSave = {
                 // Converte "12,50" em 12.5; valor vazio ou inválido remove o orçamento.
-                onSetBudget(budgetText.replace(",", ".").toDoubleOrNull())
+                onSetBudget(parseMoney(budgetText))
                 showSheet = false
             },
         )
@@ -207,29 +214,29 @@ private fun BudgetSheet(
                 .padding(start = 22.dp, end = 22.dp, bottom = 26.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            BrandTitle("Quanto dá pra *gastar?*", fontSize = 32.sp, color = paper.ink)
+            BrandTitle(stringResource(R.string.budget_title), fontSize = 32.sp, color = paper.ink)
             BrandField(
                 value = value,
                 onValueChange = onValueChange,
-                placeholder = "0,00",
-                description = "Valor do orçamento",
+                placeholder = zeroMoneyHint(),
+                description = stringResource(R.string.budget_value),
                 modifier = Modifier.fillMaxWidth(),
                 height = 58.dp,
                 fontSize = 20.sp,
                 background = paper.field,
                 shape = RoundedCornerShape(18.dp),
-                prefix = "R$",
+                prefix = currencySymbol(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             )
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                 if (hasBudget) {
                     TextButton(onClick = onRemove, modifier = Modifier.heightIn(min = 52.dp)) {
-                        Text("Remover", fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, color = paper.muted)
+                        Text(stringResource(R.string.action_remove), fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, color = paper.muted)
                     }
                 }
-                OutlinePill("Cancelar", onDismiss, Modifier.weight(1f), height = 52.dp, color = paper.ink)
+                OutlinePill(stringResource(R.string.action_cancel), onDismiss, Modifier.weight(1f), height = 52.dp, color = paper.ink)
                 FilledPill(
-                    "Salvar",
+                    stringResource(R.string.action_save),
                     onSave,
                     Modifier.weight(1f),
                     height = 52.dp,

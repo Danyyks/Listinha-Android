@@ -14,7 +14,7 @@ Regra da licença a respeitar: não sugerir que pessoas ou marcas nas imagens en
 | Sorvete de 2 ingredientes | Jahra Tasfia Reza | https://www.pexels.com/photo/delicious-vanilla-ice-cream-cone-close-up-38987559/ |
 | Casquinha na mão (print 2) | Nick Mayer | https://www.pexels.com/photo/close-up-photo-of-a-person-s-hand-holding-a-delicious-ice-cream-7761650/ |
 | Iced matcha | Nay Nyo | https://www.pexels.com/photo/refreshing-iced-matcha-latte-with-sunglasses-31599066/ |
-| Morango com chocolate | Alesia Talkachova | https://www.pexels.com/photo/shallow-focus-of-chocolate-covered-strawberry-7619935/ |
+| Pastel de air fryer | Juliano Couto | https://www.pexels.com/photo/brown-bread-on-the-plate-6054485/ |
 | Burrata com tomate | Valeria Boltneva | https://www.pexels.com/photo/gourmet-burrata-with-tomato-sauce-dish-29380175/ |
 | Tacos | ROMAN ODINTSOV | https://www.pexels.com/photo/man-holding-fresh-tacos-5837196/ |
 

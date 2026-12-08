@@ -33,8 +33,12 @@ android {
         // targetSdk = versão para a qual o app foi testado/otimizado (a Play exige uma recente).
         targetSdk = 36
 
-        versionCode = 5        // número interno que SOBE a cada envio para a loja (1, 2, 3...)
-        versionName = "3.0"    // versão que o usuário vê ("1.0", "1.1"...)
+        versionCode = 6        // número interno que SOBE a cada envio para a loja (1, 2, 3...)
+        versionName = "3.1"    // versão que o usuário vê ("1.0", "1.1"...)
+
+        // Idiomas do app: inglês (padrão, em values/) e português (values-pt/).
+        // Também corta as traduções das bibliotecas para outros idiomas.
+        resourceConfigurations += listOf("en", "pt")
     }
 
     buildTypes {
@@ -72,6 +76,14 @@ android {
 
     buildFeatures {
         compose = true // liga o Jetpack Compose neste módulo
+    }
+
+    // A Play entrega só o idioma do celular quando o .aab é dividido por idioma.
+    // Como dá para trocar o idioma dentro do app, os dois precisam vir instalados.
+    bundle {
+        language {
+            enableSplit = false
+        }
     }
 }
 

@@ -35,7 +35,7 @@ SUAS RECEITAS VIRAM LISTA DE COMPRAS
 Este é o nosso diferencial: reúna todas as suas receitas favoritas na Listinha e, quando quiser preparar alguma, toque em "Adicionar à lista". Em segundos, todos os ingredientes entram na sua lista de compras — já organizados por categoria, prontos para o mercado. Chega de anotar item por item.
 
 SALVAR RECEITA FICOU FÁCIL
-Copiou uma receita de um blog, do Instagram ou do WhatsApp? Cole na Listinha — ou toque em Compartilhar no outro app — e ela separa sozinha o nome, os ingredientes com as quantidades, as categorias e o modo de preparo. Prefere escrever? É um ingrediente por linha, sem formulário chato.
+Escreva um ingrediente por linha, do jeito que você anotaria no papel, e a Listinha separa sozinha as quantidades e as categorias. Sem formulário chato: o modo de preparo também é um passo por linha.
 
 SUAS RECEITAS, LINDAS COMO UM ÁLBUM
 Todas as receitas numa grade com fotos grandes, do café da manhã ao jantar especial. Sem foto? O app cria uma capa caprichada automaticamente. Tudo salvo na sua conta e sempre à mão.

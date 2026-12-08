@@ -1,5 +1,6 @@
 package com.listinha.app.ui.screens
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -99,14 +100,14 @@ fun ListScreen(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 BrandTitle(
-                    if (shopping) "No *mercado*" else "O que *falta*",
+                    stringResource(if (shopping) R.string.list_title_shopping else R.string.list_title),
                     fontSize = 44.sp,
                     modifier = Modifier.weight(1f),
                 )
                 if (items.isNotEmpty()) {
                     Spacer(Modifier.width(12.dp))
                     FilledPill(
-                        text = if (shopping) "Concluir" else "Comprar",
+                        text = stringResource(if (shopping) R.string.list_finish else R.string.list_shop),
                         onClick = { onShoppingModeChange(!shopping) },
                         icon = if (shopping) R.drawable.ic_check else R.drawable.ic_cart,
                         height = 48.dp,
@@ -157,9 +158,9 @@ fun ListScreen(
                 if (!shopping) {
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         if (boughtCount > 0) {
-                            OutlinePill("Limpar comprados", onClearBought, Modifier.weight(1f))
+                            OutlinePill(stringResource(R.string.list_clear_bought), onClearBought, Modifier.weight(1f))
                         }
-                        OutlinePill("Nova lista", { showClearAllDialog = true }, Modifier.weight(1f))
+                        OutlinePill(stringResource(R.string.list_new), { showClearAllDialog = true }, Modifier.weight(1f))
                     }
                 }
             }
@@ -167,9 +168,9 @@ fun ListScreen(
 
         if (showClearAllDialog) {
             BrandAlert(
-                title = "Apagar toda a *lista?*",
-                text = "Isso remove todos os itens. Essa ação não pode ser desfeita.",
-                confirmLabel = "Apagar",
+                title = stringResource(R.string.list_clear_title),
+                text = stringResource(R.string.list_clear_text),
+                confirmLabel = stringResource(R.string.list_clear_confirm),
                 danger = true,
                 onConfirm = {
                     onClearAll()
@@ -198,15 +199,15 @@ fun ListScreen(
 private fun EmptyList(onOpenRecipes: () -> Unit) {
     val flavor = LocalFlavor.current
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        EmptyArt("sua *lista*", R.drawable.empty_cookies)
-        BrandTitle("Lista *limpinha.*", fontSize = 38.sp)
+        EmptyArt(stringResource(R.string.list_empty_art), R.drawable.empty_cookies)
+        BrandTitle(stringResource(R.string.list_empty_title), fontSize = 38.sp)
         Text(
-            "Escreva o primeiro item ali em cima ou mande os ingredientes de uma receita.",
+            stringResource(R.string.list_empty_text),
             fontSize = 16.sp,
             lineHeight = 24.sp,
             fontWeight = FontWeight.SemiBold,
             color = flavor.secondary,
         )
-        OutlinePill("Ver receitas", onOpenRecipes)
+        OutlinePill(stringResource(R.string.list_see_recipes), onOpenRecipes)
     }
 }

@@ -1,5 +1,6 @@
 package com.listinha.app.recipes
 
+import com.listinha.app.R
 import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -29,7 +30,7 @@ class RecipeViewModel : ViewModel() {
         private set
 
     // Mensagem de erro para a tela mostrar (ex: falhou ao salvar a receita).
-    var errorMessage by mutableStateOf<String?>(null)
+    var errorMessage by mutableStateOf<Int?>(null) // id do texto em strings.xml
         private set
 
     // Guarda a "assinatura" atual das receitas para podermos CANCELÁ-LA
@@ -44,7 +45,7 @@ class RecipeViewModel : ViewModel() {
             try {
                 block()
             } catch (e: Exception) {
-                errorMessage = "Não foi possível salvar. Verifique sua conexão e tente de novo."
+                errorMessage = R.string.error_save
                 Log.e("RecipeViewModel", "Erro ao falar com o banco", e)
             }
         }

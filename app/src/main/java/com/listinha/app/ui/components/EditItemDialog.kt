@@ -1,5 +1,8 @@
 package com.listinha.app.ui.components
 
+import com.listinha.app.util.parseMoney
+import com.listinha.app.util.currencySymbol
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -73,14 +76,14 @@ fun EditItemDialog(
         onDismissRequest = onDismiss,
         shape = RoundedCornerShape(28.dp),
         containerColor = paper.paper,
-        title = { BrandTitle("Editar *item*", fontSize = 30.sp, color = paper.ink) },
+        title = { BrandTitle(stringResource(R.string.item_edit_title), fontSize = 30.sp, color = paper.ink) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 BrandField(
                     value = name,
                     onValueChange = { name = it },
-                    placeholder = "Nome",
-                    description = "Nome",
+                    placeholder = stringResource(R.string.form_name),
+                    description = stringResource(R.string.form_name),
                     modifier = Modifier.fillMaxWidth(),
                     height = 52.dp,
                     fontSize = 16.sp,
@@ -90,7 +93,7 @@ fun EditItemDialog(
 
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(CATEGORIES) { cat ->
-                        EditChip(cat.label, categoryColor(cat.key), category == cat.key) { category = cat.key }
+                        EditChip(stringResource(cat.label), categoryColor(cat.key), category == cat.key) { category = cat.key }
                     }
                     items(customCategories) { key ->
                         EditChip(key, categoryColor(key), category == key) { category = key }
@@ -99,7 +102,7 @@ fun EditItemDialog(
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = { if (quantity > 1) quantity-- }) {
-                        Icon(painterResource(R.drawable.ic_remove), contentDescription = "Diminuir", tint = paper.ink, modifier = Modifier.size(18.dp))
+                        Icon(painterResource(R.drawable.ic_remove), contentDescription = stringResource(R.string.item_decrease), tint = paper.ink, modifier = Modifier.size(18.dp))
                     }
                     Text(
                         "$quantity",
@@ -110,19 +113,19 @@ fun EditItemDialog(
                         color = paper.ink,
                     )
                     IconButton(onClick = { quantity++ }) {
-                        Icon(painterResource(R.drawable.ic_add), contentDescription = "Aumentar", tint = paper.ink, modifier = Modifier.size(18.dp))
+                        Icon(painterResource(R.drawable.ic_add), contentDescription = stringResource(R.string.item_increase), tint = paper.ink, modifier = Modifier.size(18.dp))
                     }
                     Spacer(Modifier.width(8.dp))
                     BrandField(
                         value = priceText,
                         onValueChange = { priceText = it },
-                        placeholder = "Preço",
-                        description = "Preço",
+                        placeholder = stringResource(R.string.item_price),
+                        description = stringResource(R.string.item_price),
                         modifier = Modifier.weight(1f),
                         height = 48.dp,
                         fontSize = 16.sp,
                         background = paper.field,
-                        prefix = "R$",
+                        prefix = currencySymbol(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     )
                 }
@@ -130,13 +133,13 @@ fun EditItemDialog(
         },
         confirmButton = {
             FilledPill(
-                text = "Salvar",
+                text = stringResource(R.string.action_save),
                 container = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary,
                 onClick = {
                     val nome = name.trim()
                     if (nome.isNotEmpty()) {
-                        val price = priceText.replace(",", ".").toDoubleOrNull() ?: 0.0
+                        val price = parseMoney(priceText) ?: 0.0
                         onSave(nome, category, price, quantity.toDouble())
                     }
                 },
@@ -144,7 +147,7 @@ fun EditItemDialog(
         },
         dismissButton = {
             TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Cancelar", fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, color = paper.ink)
+                Text(stringResource(R.string.action_cancel), fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, color = paper.ink)
             }
         },
     )

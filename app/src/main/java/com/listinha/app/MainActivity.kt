@@ -1,7 +1,7 @@
 package com.listinha.app
 
 import android.animation.ValueAnimator
-import android.content.Intent
+import android.content.Context
 import android.graphics.Color
 import android.os.Bundle
 import android.os.SystemClock
@@ -32,6 +32,8 @@ import com.listinha.app.auth.AuthViewModel
 import com.listinha.app.ui.screens.HomeScreen
 import com.listinha.app.ui.screens.LoginScreen
 import com.listinha.app.ui.theme.ListinhaTheme
+import com.listinha.app.util.AppLanguage
+import com.listinha.app.util.initMoney
 
 // ============================================================
 //  MainActivity.kt  —  o ponto de entrada do app
@@ -39,24 +41,23 @@ import com.listinha.app.ui.theme.ListinhaTheme
 //  Decide o TEMA (claro/escuro/automático) e qual tela mostrar:
 //    - ninguém logado  -> tela de Login
 //    - alguém logado   -> HomeScreen (Lista + Receitas + Perfil)
-//  Também recebe texto do "Compartilhar" de outros apps (uma
-//  receita do Instagram, de um site...) e manda para Receitas.
 // ============================================================
 
 class MainActivity : ComponentActivity() {
 
-    // Texto que chegou pelo "Compartilhar" de outro app (null = nenhum).
-    private var sharedText by mutableStateOf<String?>(null)
+    // Android 8 a 12: aplica o idioma escolhido no Perfil (no 13+ o sistema cuida).
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLanguage.wrap(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // Mostra a tela de abertura (splash) antes de tudo. Precisa vir
         // ANTES do super.onCreate para o Android exibi-la corretamente.
         installSplashScreen().setOnExitAnimationListener(::animarSaidaDaAbertura)
         super.onCreate(savedInstanceState)
+        // A moeda segue o país do celular (não o idioma do app).
+        initMoney(applicationContext)
         enableEdgeToEdge()
-        // Só na 1ª abertura: ao girar a tela o Android recria a Activity com o
-        // MESMO intent, e não queremos abrir a receita compartilhada de novo.
-        if (savedInstanceState == null) readSharedText(intent)
 
         setContent {
             // Tema escolhido pelo usuário. Fica AQUI em cima para valer no app
@@ -112,8 +113,6 @@ class MainActivity : ComponentActivity() {
                         onThemeModeChange = { themeMode = it },
                         onSignOut = { authViewModel.signOut(context) },
                         onDeleteAccount = { authViewModel.deleteAccount(context, webClientId) },
-                        sharedText = sharedText,
-                        onSharedTextConsumed = { sharedText = null },
                     )
                 }
             }
@@ -167,23 +166,6 @@ class MainActivity : ComponentActivity() {
     }
 
     // App já aberto e chegou outro compartilhamento.
-    override fun onNewIntent(intent: Intent) {
-        super.onNewIntent(intent)
-        readSharedText(intent)
-    }
-
-    // Lê o texto compartilhado. Muitos sites mandam o TÍTULO da página no
-    // "assunto" e só o link no texto — juntamos os dois (o título vira o
-    // nome da receita).
-    private fun readSharedText(intent: Intent?) {
-        if (intent?.action != Intent.ACTION_SEND) return
-        if (intent.type?.startsWith("text/") != true) return
-        val text = intent.getStringExtra(Intent.EXTRA_TEXT)?.trim().orEmpty()
-        val subject = intent.getStringExtra(Intent.EXTRA_SUBJECT)?.trim().orEmpty()
-        val full = if (subject.isNotEmpty() && !text.contains(subject)) "$subject\n$text" else text
-        if (full.isNotBlank()) sharedText = full
-    }
-
     private companion object {
         // A logo fica parada um instante, já certinha, antes de a abertura sair.
         const val PAUSA_NA_LOGO_MS = 40L
